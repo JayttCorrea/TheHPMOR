@@ -1,0 +1,20 @@
+# Local story reference and restricted working material
+/hpmor.pdf
+/source_material/
+/private/
+
+# Generated outputs and caches
+renders/
+render_output/
+cache/
+.cache/
+__pycache__/
+*.blend[0-9]
+*.blend[0-9][0-9]
+*.blend~
+*.kra~
+*.tmp
+
+# Operating-system metadata
+Thumbs.db
+.DS_Store
