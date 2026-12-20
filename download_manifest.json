@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "name": "Harry Potter and the Methods of Rationality (27 March 2015 edition)",
+      "url": "https://archive.org/download/hpmor/hpmor.pdf",
+      "path": "hpmor.pdf",
+      "sha256": "b6ee60c5b3bc6e528332c1b6aa59d946d87df220ddc6ee603735afc0a3d42b3f",
+      "size_bytes": 5866324,
+      "source": "https://archive.org/details/hpmor",
+      "license": "Local reference material. Adaptation and redistribution rights require clearance.",
+      "notes": "Exact edition of the project's original local PDF. Reference material only."
+    }
+  ]
+}

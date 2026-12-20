@@ -244,7 +244,7 @@ project/
   manifests/             # dependency, license and release records
 ```
 
-Source books, adaptation materials, unlicensed assets and private contributor recordings require controlled storage as appropriate. Use Git for code, documents, manifests and small files. Use Git LFS for manageable binary source files such as `.blend` and source textures. Store bulk render output, caches and large intermediate files outside Git. Git LFS uses pointer files to store the large content separately and will require suitable hosting capacity. [Git LFS documentation](https://git-lfs.com/)
+Source books, adaptation materials, unlicensed assets and private contributor recordings require controlled storage as appropriate. Use Git for project-created code, documents, manifests and source files. Publicly available external assets and references are registered in `download_manifest.json` with direct download links, local destinations, file sizes, SHA-256 checksums and source/license information. Run `python download_assets.py` to download and verify every listed file. The downloader preserves existing files and skips downloads already verified. Store these files in ignored local paths, with `external/` used for new external assets and `hpmor.pdf` retained at its existing location. Use Git LFS for original project-created binary source files that require version control. Store bulk render output, caches and large intermediate files outside Git. [Git LFS documentation](https://git-lfs.com/)
 
 ### Core roles
 
@@ -370,3 +370,4 @@ The immediate goal is to establish the generic production foundation and complet
 4. Moved the REV0 plan to the project directory and verified its file integrity. It is the canonical project plan.
 5. Desktop installation is complete. Production tracking servers, render-farm infrastructure and additional optional tools can be configured when the first demonstration requires them.
 6. Connected the project directory to [TheHPMOR on GitHub](https://github.com/JayttCorrea/TheHPMOR), preserving the remote main branch history. The first project commit contains the plan, public contributor documentation, Git ignore rules and Git LFS configuration.
+7. Added a public dependency manifest and a cross-platform Python downloader. Verified the archived 27 March 2015 HPMOR PDF matches the original local copy, downloaded it into a scratch directory to validate the link and checksum, and confirmed subsequent runs skip existing verified files.

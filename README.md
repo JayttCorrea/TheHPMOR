@@ -17,3 +17,21 @@ The initial production plan and workstation setup are complete. The next milesto
 ## Licensing and source material
 
 The project aims to publish reusable production software and independently created assets under appropriate open licenses. Adaptation-specific material and public release depend on the necessary permissions. Contributions must have documented provenance and permission for their intended use. The original source PDF is maintained locally.
+
+## Download public files
+
+The [public download manifest](download_manifest.json) lists the source URLs, local destinations, file sizes, SHA-256 checksums and source information for externally hosted files. These downloads remain local and are excluded from Git.
+
+From the project directory, with Python 3.9 or newer installed, run:
+
+```sh
+python download_assets.py
+```
+
+The script downloads every missing file, verifies its size and checksum, and skips verified existing files. It preserves files that differ from the manifest and reports a failed verification. To check local files without network access, run:
+
+```sh
+python download_assets.py --check
+```
+
+The original HPMOR PDF is listed first and uses the existing `hpmor.pdf` location for compatibility. New externally hosted files belong under `external/`. Each entry needs a direct HTTPS download URL, destination path, exact size in bytes, SHA-256 checksum and source/license information.

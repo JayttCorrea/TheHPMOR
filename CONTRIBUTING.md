@@ -14,6 +14,6 @@ The project welcomes contributors to the reusable production pipeline, original 
 - Provide editable production source alongside final renders. Preserve approved human edits during regeneration.
 - Provide the asset author, source, applicable license, required attribution and permissions. Only submit material that may be distributed with the project. Keep the source novel and restricted adaptation material local.
 - The first technical demonstration and pilot use instrumental music only. Original music must include an editable score or MIDI and the corresponding production source.
-- Keep render output, temporary files, caches and local-only material out of Git. Use Git LFS for the large editable binary formats configured in `.gitattributes`.
+- Register publicly downloadable external assets in `download_manifest.json` and place downloaded copies under `external/`. Include the source URL, local path, exact file size, SHA-256 checksum and license information. Keep render output, temporary files, caches and local-only material out of Git. Use Git LFS for original project-created binary source files that need version control.
 
 The project maintainer reviews the technical, creative and licensing requirements before accepting contributions.

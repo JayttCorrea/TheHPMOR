@@ -1,5 +1,6 @@
 # Local story reference and restricted working material
 /hpmor.pdf
+/external/
 /source_material/
 /private/
 
@@ -14,6 +15,7 @@ __pycache__/
 *.blend~
 *.kra~
 *.tmp
+*.part
 
 # Operating-system metadata
 Thumbs.db
