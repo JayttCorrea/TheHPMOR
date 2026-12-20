@@ -11,7 +11,7 @@ Build a production system that independent contributors can install, understand,
 ### AI and pilot soundtrack decisions
 
 - ChatGPT/Codex is the designated AI collaborator. It will be responsible for AI-assisted production tasks, directly creating or modifying human-editable project files and using Blender's normal tools and interfaces. Contributors use the same editable files and documented workflows.
-- The first technical demonstration and pilot will have a music-only soundtrack. There will be no spoken dialogue, narration, vocal performances or sound effects during these first productions. Visual action, facial expressions, staging and occasional text cards can convey the story.
+- The first technical demonstration and pilot will have a music-only soundtrack. There will be no spoken dialogue, narration, vocal performances or sound effects during these first productions. Visual action, facial expressions, staging and translated dialogue subtitles convey the story.
 - The music will consist of demonstrably public-domain instrumental works and recordings, or original instrumental compositions created by ChatGPT/Codex for the project. For original pieces, preserve the editable score or MIDI, arrangement, instrument settings and rendered audio.
 - Public-domain music must have documented status for both the musical composition and the particular recording. Original tracks should preserve the source files and any rights or license information for the sounds used to render them.
 - The soundtrack and the effectiveness of visual storytelling will be assessed after the pilot. Any decision to introduce voices or additional audio in later productions will be made separately.
@@ -27,7 +27,7 @@ All project files, assets, tools and generated production data must be organized
 | 3D models and scenes | Native editable Blender files with logically named objects, collections, bones, materials, modifiers and animation tracks. Preserve useful procedural controls, source meshes and editable animation. Provide organized rigs and previews. |
 | Textures and concept art | Supply suitable editable source files, including layers where applicable, along with any flattened images used by Blender. Preserve editable material node networks. |
 | Animation and VFX | Edit body motion, expressions, cameras, lights and effects through normal Blender controls. Retain keyframes, rig controls and procedural effect settings when publishing approved shots and baked caches. |
-| Audio and editorial | Provide individually named music files, original editable MIDI or notation where available, instrument assignments, separate audio stems, editable timelines and text-card source files alongside finished media. Apply the same source-file standard to any audio added in later productions. |
+| Audio and editorial | Provide individually named music files, original editable MIDI or notation where available, instrument assignments, separate audio stems, editable timelines, subtitle tracks and text-card source files alongside finished media. Apply the same source-file standard to any audio added in later productions. |
 | AI workflows | Supply readable prompts, structured instructions, workflow files, settings, model references and intermediate source assets when relevant and shareable. AI-generated content must enter the ordinary human-editable production workflow. |
 | Execution | Document installation, dependencies, tool versions, inputs, outputs and expected results. Provide simple commands or Blender interface actions for common tasks such as opening a sample scene, running a tool, generating a preview and rendering a shot. |
 | Portability | Use project-relative dependencies, declared external asset references and suitable open or widely supported file formats. Common project operations should work from a fresh documented installation. |
@@ -56,7 +56,7 @@ At an illustrative reading speed of 150 words per minute, the local text represe
 | Format | Approximate finished running time | Role |
 | --- | ---: | --- |
 | Proof of concept | 60–90 seconds | Test a full production workflow with a very small cast |
-| Pilot | 3–5 minutes | Demonstrate the storytelling, performance and visual quality |
+| Pilot | 4–6 minutes | Demonstrate storytelling, tactical combat and visual quality in the selected Chapter 78 battle |
 | First complete episode | 10–15 minutes | Establish whether a volunteer team can repeat the process |
 | Regular episodes | 20–30 minutes | Develop the larger story in manageable releases |
 | Compiled movies | 80–120 minutes each | Combine and refine completed arcs when appropriate |
@@ -121,7 +121,7 @@ ChatGPT/Codex will be the AI working with the project lead and contributors. Its
 | Shot preparation | ChatGPT/Codex prepares scene records, camera placement, lighting, animation scripts and technical checks | Organized Blender shot files and visible preview renders |
 | Body and facial performance | Blender keyframes and reusable actions, prepared with ChatGPT/Codex and reviewed by artists | Editable character animation, expressions and gestures |
 | Original music | ChatGPT/Codex composes instrumental themes and arrangements, then produces an editable MIDI or MusicXML score for rendering using music software | Editable composition, instrument configuration, individual tracks and finished music |
-| Text cards and timing | ChatGPT/Codex drafts and times occasional captions or intertitles | Editable text and timing records for the editor |
+| Subtitles and text cards | ChatGPT/Codex drafts, times and translates English dialogue subtitles into the required languages | Editable UTF-8 subtitle files and timing records for the editor |
 | Production maintenance | ChatGPT/Codex helps maintain the repository, pipeline scripts, documentation and task records | Reproducible tools, named files and contributor instructions |
 
 Preserve the prompts, scripts, parameters and source assets needed to understand and revise any AI-assisted work. Common project operations should remain reproducible through the documented Blender and production tools when a contributor opens the files independently.
@@ -189,7 +189,7 @@ The production sequence below is repeated for each episode.
 | 7. Animation | Build or apply reusable body actions, add facial expressions and refine visual acting | Animation-approved shot |
 | 8. Effects and lighting | Apply shot-specific lighting, magic effects, simulation and materials | Lighting-approved shot |
 | 9. Rendering | Render image sequences in Blender, with retries for missing frames | Approved frame sequence and render manifest |
-| 10. Post-production | Composite, edit, synchronize and mix the music, grade and verify text cards | Episode master and distribution copies |
+| 10. Post-production | Composite, edit, synchronize and mix the music, grade and verify multilingual subtitle tracks | Episode master and distribution copies |
 
 ### How AI and Blender communicate
 
@@ -279,19 +279,73 @@ The dates below are proposed elapsed-time ranges for a small part-time core team
 | Milestone | Estimate | Completion criteria |
 | --- | --- | --- |
 | M0 — Project foundation | Weeks 1–2 | Rights plan, repo structure, contributor guide, human-friendly file and execution standards, shot schema, initial software versions and project style proposal |
-| M1 — Technical proof of concept | Weeks 3–5 | 60–90 seconds of Blender-rendered animation, two rigged characters, one set, visual acting, camera, one simple visual effect, music-only soundtrack and a reproducible project package |
-| M2 — Pilot | Weeks 6–12 | 3–5 minute music-only edited sequence with approved designs, expressive character animation, lighting, timed text cards if needed and measured production throughput |
+| M1 — Technical proof of concept | Weeks 3–5 | 60–90 seconds of Blender-rendered animation testing the selected battle production strategies, with editable characters, a forest set, flight or combat action, a visual effect, music and a reproducible project package |
+| M2 — Pilot | Weeks 6–12 | 4–6 minute Chapter 78 battle, with original or public-domain instrumental music, expressive animation, magical combat, subtitles in six languages and measured production throughput |
 | M3 — First complete episode | Following 2–4 months | 10–15 minute coherent episode, reusable asset library, distributed contributor workflow and release-ready master, subject to permissions |
 | M4 — Season production | After the first episode | Episode slate and schedule based on actual shot output, team capacity and rendering cost |
 | M5 — Film compilation | After completed arcs | Assemble episodes into long-form edits if the story structure and distribution rights support them |
 
-### Pilot scope
+### Pilot scope — Chapter 78, Taboo Tradeoffs Prelude: Cheating
 
-The opening chapter is a strong candidate for the eventual adapted pilot because its introductory character interaction and unusual event offer a contained location and an opportunity to test storytelling through visual performance and music. [Chapter 1](https://hpmor.com/chapter/1)
+**Selected by the project lead on 20 December 2026.** The recruitment pilot will adapt the magical training battle between Harry's Chaos Legion, Draco's Dragon Army and Hermione's Sunshine Regiment in Chapter 78. Its purpose is to attract contributors by demonstrating cinematic animation, magical action, humor and the distinctive scientific reasoning of HPMOR. [Chapter 78](https://hpmor.com/chapter/78)
 
-For the first technical proof, create a generic original scene in a study or living room with two characters, an object-based magical effect, expressive reactions and a music-only soundtrack. This tests the production system with independently shareable material. Reuse the pipeline for the HPMOR opening sequence when its permissions are established.
+The proposed finished duration is 4–6 minutes. A condensed screenplay and animatic will determine exactly which moments will be included. The first phase is strategy development and planning, followed by technical validation and production after the project lead agrees to proceed.
 
-The pilot asset target is one room set, two or three fully rigged characters, one base clothing set per character, a reusable furniture pack, around 8–12 props, a gesture and reaction action library, a simple magical effect, an approved lighting setup and a music template. For a 3–5 minute pilot at an average 5–8 seconds per shot, roughly 23–60 shots will be needed. The approved animatic determines the actual count.
+#### Proposed sequence
+
+| Sequence | Content |
+| --- | --- |
+| Introduction | Establish the three competing armies, the commanders and the rules of the training battle. |
+| Aerial combat | Neville and Goyle's broomstick chase through the forest. |
+| Ground combat | Magical attacks, defenses, ambushes and tactical maneuvers. |
+| Duel | Hermione against Draco. |
+| Scientific trick | Harry prepares and releases the potion containing stored sunlight. |
+| Conclusion | Show the battle's outcome and invite viewers to contribute to TheHPMOR. |
+
+The tone should combine comedy, intelligent combat and cinematic spectacle. Maintain the strategic cause-and-effect relationships from the chapter when condensing the action into a short film. Avoid unnecessary exposition by using visual staging and concise dialogue subtitles.
+
+#### Strategies to develop before production
+
+| Challenge | Proposed strategy |
+| --- | --- |
+| Numerous characters | Develop a consistent reusable body and facial rig, interchangeable faces and hairstyles, modular clothing, recognizable hero silhouettes and simplified background soldiers. Determine the final cast from the approved shot list. |
+| Three competing armies | Establish distinctive, consistent uniform accents and insignia so viewers can recognize the Chaos Legion, Dragon Army and Sunshine Regiment at a glance. |
+| Forest environment | Build a single modular forest with reusable paths, trees, vegetation, open combat areas and sky lighting. Use linked environment collections across shots. |
+| Aerial combat | Design editable broomstick rigs, reusable takeoff, banking, chase, dodging and landing actions, and controllable flight paths. Plan camera movement and silhouettes to keep the chase readable. |
+| Magical combat | Establish reusable casting animations, spell effects, shields, impacts, reactions and tactical group movements. Keep the character actions and effects separately editable in Blender. |
+| Scientific moment | Plan the preparation and release of the stored-sunlight potion through understandable close-ups and visual cause and effect. Design a reusable lighting and particle effect. |
+| Camera and editorial | Develop the complete sequence as a low-resolution animatic before detailed animation. Use dynamic camera movements and clear action staging, with enough viewing time to read subtitles. |
+| Rendering | Use Blender for final rendering. Choose the final engine, lighting complexity and crowd detail after representative battle shots can be evaluated for quality and rendering cost. |
+
+At an average shot length of 5–8 seconds, a 4–6 minute pilot implies approximately 30–72 shots. The animatic will fix the actual shot count. Start technical validation with a small representative subset of the forest, flight, character combat and magical-effect workflow before committing to the complete sequence.
+
+#### Music and multilingual subtitles
+
+The pilot will use original instrumental music composed by ChatGPT/Codex or verified public-domain instrumental recordings. Dialogue will be conveyed through timed subtitles. Character acting, gestures, camera staging and the musical soundtrack carry the visual storytelling and emotional rhythm.
+
+The required minimum is the five most spoken languages by total first- and second-language speakers, plus Brazilian Portuguese. Use English as the master dialogue and subtitle track. [2026 language ranking](https://www.visualcapitalist.com/ranked-the-worlds-most-spoken-languages-in-2026/)
+
+| Language | Subtitle code |
+| --- | --- |
+| English | `en` |
+| Mandarin Chinese, Simplified Chinese writing | `zh-Hans` |
+| Hindi | `hi` |
+| Spanish | `es` |
+| Modern Standard Arabic | `ar` |
+| Brazilian Portuguese | `pt-BR` |
+
+Keep each translation in its own human-editable UTF-8 `.srt` or `.vtt` file with synchronized timing. Maintain a single master video and provide language-specific subtitle tracks for viewers to select. Use consistent names for spells, armies and characters and review readability, timing, text shaping and right-to-left Arabic layout. Volunteers can review and improve the translated tracks independently of the 3D production.
+
+#### Planning stages
+
+1. Study Chapter 78 and select the battle moments to include.
+2. Develop and approve the visual style of the characters, armies, forest and effects.
+3. Elaborate strategies for character performance, group combat, flight and magical effects, including their human-editable production workflow.
+4. Define the required assets, dependencies and reusable animation system.
+5. Plan the screenplay, storyboard, animatic, music and all six subtitle tracks.
+6. Estimate the production workload, required hardware and render cost from the agreed scope.
+
+The project is at the strategy-development stage for this pilot. Approve the strategy and scope before beginning asset production or animation.
 
 ### First backlog
 
@@ -300,12 +354,12 @@ The pilot asset target is one room set, two or three fully rigged characters, on
 | 1 | Create project foundation and licensing register | Public-ready generic pipeline repository and written contribution rules |
 | 2 | Index all source chapters and outline narrative arcs | Private working chapter and episode matrix |
 | 3 | Establish Blender project template and version | Common lighting, color, frame and asset conventions |
-| 4 | Prepare visual tests and approve style | Character sheets, room moodboard and render examples |
-| 5 | Build first room, character rigs and props | Approved editable linked assets |
+| 4 | Develop and approve pilot strategies and visual style | Character and army designs, forest moodboard, flight and VFX approach |
+| 5 | Build first forest modules, character rigs, broomsticks and props after strategy approval | Approved editable linked assets |
 | 6 | Compose or source music and prepare expressive facial animation | Approved instrumental track, editable original music source and reusable face controls |
 | 7 | Generate the first animatic and five representative shots | Working editorial sequence and measurable render timing |
 | 8 | Finish technical demonstration | 60–90 second master and reproducible package |
-| 9 | Prepare the adapted pilot when rights allow | Approved script, storyboard, shot list and production assignments |
+| 9 | Prepare the selected Chapter 78 pilot when rights allow | Approved script, storyboard, shot list, music, six subtitle tracks and production assignments |
 
 ## 9. Hardware, storage and production economics
 
@@ -348,7 +402,7 @@ At the proof-of-concept milestone, a second contributor should be able to retrie
 
 ## 11. Initial decisions for the project lead
 
-The first production decisions are the degree of visual stylization, episode duration, adaptation fidelity, intended public distribution and volunteer participation model. The first technical demonstration and pilot use music only, with original compositions from ChatGPT/Codex or verified public-domain instrumental works and recordings. Where text cards are used, English is proposed to match the source PDF, with editable text for later localization.
+The first production decisions are the degree of visual stylization, episode duration, adaptation fidelity, intended public distribution and volunteer participation model. The first technical demonstration and pilot use music only, with original compositions from ChatGPT/Codex or verified public-domain instrumental works and recordings. The selected Chapter 78 battle will have an English master subtitle track and editable translations in Simplified Chinese, Hindi, Spanish, Modern Standard Arabic and Brazilian Portuguese.
 
 The immediate goal is to establish the generic production foundation and complete a short Blender-rendered demonstration. The adaptation-specific release plan depends on the rights obtained. All technical recommendations above are REV0 proposals for validation during the first milestones.
 
@@ -371,3 +425,4 @@ The immediate goal is to establish the generic production foundation and complet
 5. Desktop installation is complete. Production tracking servers, render-farm infrastructure and additional optional tools can be configured when the first demonstration requires them.
 6. Connected the project directory to [TheHPMOR on GitHub](https://github.com/JayttCorrea/TheHPMOR), preserving the remote main branch history. The first project commit contains the plan, public contributor documentation, Git ignore rules and Git LFS configuration.
 7. Added a public dependency manifest and a cross-platform Python downloader. Verified the archived 27 March 2015 HPMOR PDF matches the original local copy, downloaded it into a scratch directory to validate the link and checksum, and confirmed subsequent runs skip existing verified files.
+8. Selected the Chapter 78 training battle for the first recruitment pilot. Recorded the proposed scope, production strategy, instrumental soundtrack and six-language subtitle requirement. Strategy development is the next planned phase.
