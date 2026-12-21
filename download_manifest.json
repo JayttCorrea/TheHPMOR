@@ -89,6 +89,296 @@
       "source": "https://tevy.dev/models/half-buried-boulder",
       "license": "CC0-1.0",
       "notes": "Forest ground obstacle and set-dressing model."
+    },
+    {
+      "name": "Hogwarts map — Rowling — original sketch",
+      "url": "https://lh3.googleusercontent.com/ci/ACXH6OMrVY6JvJZ4vGCxKeQqWdH8IeTXhoGkgAPZ8AKwHhSLEeJBEUQwKGNUkGvv5A_LaUyVryHK_tw",
+      "path": "external/maps/rowling/original-sketch.jpg",
+      "sha256": "7550c6fb9a3cc198566d4c68084b84164ad0ab3978b75ede272c5fdcd1a20833",
+      "size_bytes": 45179,
+      "source": "https://artsandculture.google.com/asset/sketch-of-hogwarts-by-j-k-rowling/6QEJy8kFibqARg?hl=en",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "J. K. Rowling, via the British Library and Google Arts & Culture. Original downloaded image: 369 × 512 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lukegki — grounds hogsmeade",
+      "url": "https://hogwartslukegki.wordpress.com/wp-content/uploads/2026/02/hogwarts-castle-__g-grounds-hogsmeade-map-by-lukegki.png",
+      "path": "external/maps/lukegki/grounds-hogsmeade.png",
+      "sha256": "d6596090ea81f3f9250b249af57386052c7b8d85cc54d20be0069eaaecdb4940",
+      "size_bytes": 4748581,
+      "source": "https://hogwartslukegki.wordpress.com/floor-plan-maps/grounds-hogsmeade/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "LukeGki. Original downloaded image: 2268 × 1196 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lukegki — dungeons basement",
+      "url": "https://hogwartslukegki.wordpress.com/wp-content/uploads/2025/09/hogwarts-castle-_-1-dungeons-and-basement-plan-map-by-lukegki.png",
+      "path": "external/maps/lukegki/dungeons-basement.png",
+      "sha256": "ebd8cfe76ea10650cd294cd74154b09fd08d21997ce1a3831e80f3e2b3c17707",
+      "size_bytes": 222524,
+      "source": "https://hogwartslukegki.wordpress.com/floor-plan-maps/dungeons-basement/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "LukeGki. Original downloaded image: 2048 × 1630 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lukegki — ground floor",
+      "url": "https://hogwartslukegki.wordpress.com/wp-content/uploads/2025/09/hogwarts-castle-0-ground-floor-plan-map-by-lukegki.gif",
+      "path": "external/maps/lukegki/ground-floor.gif",
+      "sha256": "9d20c3aae829bf419519597c201927420362d2d01b94700738fabeb5007712cd",
+      "size_bytes": 2622545,
+      "source": "https://hogwartslukegki.wordpress.com/floor-plan-maps/ground-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "LukeGki. Original downloaded image: 1920 × 1528 pixels, 8 animation frames. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lukegki — first floor",
+      "url": "https://hogwartslukegki.wordpress.com/wp-content/uploads/2025/09/hogwarts-castle-1-first-floor-plan-map-by-lukegki.gif",
+      "path": "external/maps/lukegki/first-floor.gif",
+      "sha256": "8e7417c546b395a99bea78ff5b247b25589b63dc665dcc60bb978e639d8768ea",
+      "size_bytes": 2297647,
+      "source": "https://hogwartslukegki.wordpress.com/floor-plan-maps/first-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "LukeGki. Original downloaded image: 1920 × 1528 pixels, 8 animation frames. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lukegki — second floor",
+      "url": "https://hogwartslukegki.wordpress.com/wp-content/uploads/2025/09/hogwarts-castle-2-second-floor-plan-map-by-lukegki.gif",
+      "path": "external/maps/lukegki/second-floor.gif",
+      "sha256": "bbf6ae8ddce292f112a2dcb27b5c778c87eb980c86f079475c433e75bff9eaf0",
+      "size_bytes": 2506964,
+      "source": "https://hogwartslukegki.wordpress.com/floor-plan-maps/second-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "LukeGki. Original downloaded image: 1920 × 1528 pixels, 8 animation frames. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lukegki — third floor",
+      "url": "https://hogwartslukegki.wordpress.com/wp-content/uploads/2025/09/hogwarts-castle-3-third-floor-plan-map-by-lukegki.gif",
+      "path": "external/maps/lukegki/third-floor.gif",
+      "sha256": "bb9211b69700e776379ccf91d600d8bf3d191774d1db1f1ecfe2c8a02905217d",
+      "size_bytes": 2644229,
+      "source": "https://hogwartslukegki.wordpress.com/floor-plan-maps/third-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "LukeGki. Original downloaded image: 1920 × 1528 pixels, 8 animation frames. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lukegki — fourth floor",
+      "url": "https://hogwartslukegki.wordpress.com/wp-content/uploads/2025/09/hogwarts-castle-4-fourth-floor-plan-map-by-lukegki.gif",
+      "path": "external/maps/lukegki/fourth-floor.gif",
+      "sha256": "419f6a4f594933ecf4af1358f20a3168e60a310654f668431d32f378768d53ca",
+      "size_bytes": 2701936,
+      "source": "https://hogwartslukegki.wordpress.com/floor-plan-maps/fourth-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "LukeGki. Original downloaded image: 1920 × 1528 pixels, 8 animation frames. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lukegki — fifth floor",
+      "url": "https://hogwartslukegki.wordpress.com/wp-content/uploads/2025/09/hogwarts-castle-5-fifth-floor-plan-map-by-lukegki.gif",
+      "path": "external/maps/lukegki/fifth-floor.gif",
+      "sha256": "b1d077c594bb1cfaf4abcd79f0b7f23fdcdd13e38744e530722fbcb7ab3a700a",
+      "size_bytes": 2592869,
+      "source": "https://hogwartslukegki.wordpress.com/floor-plan-maps/fifth-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "LukeGki. Original downloaded image: 1920 × 1528 pixels, 8 animation frames. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lukegki — sixth floor",
+      "url": "https://hogwartslukegki.wordpress.com/wp-content/uploads/2025/09/hogwarts-castle-6-sixth-floor-plan-map-by-lukegki.gif",
+      "path": "external/maps/lukegki/sixth-floor.gif",
+      "sha256": "401b6d4e58085cbf8a042b82b99fdc2bd9215a467f03829bf6779885def5d959",
+      "size_bytes": 2588229,
+      "source": "https://hogwartslukegki.wordpress.com/floor-plan-maps/sixth-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "LukeGki. Original downloaded image: 1920 × 1528 pixels, 8 animation frames. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lukegki — seventh floor",
+      "url": "https://hogwartslukegki.wordpress.com/wp-content/uploads/2025/09/hogwarts-castle-7-seventh-floor-plan-map-by-lukegki.gif",
+      "path": "external/maps/lukegki/seventh-floor.gif",
+      "sha256": "bf17d96c0c280d31e9d32f9a969cb468e06ecac504c9b3a877e0588609783e38",
+      "size_bytes": 2815578,
+      "source": "https://hogwartslukegki.wordpress.com/floor-plan-maps/seventh-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "LukeGki. Original downloaded image: 1920 × 1528 pixels, 8 animation frames. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lukegki — towers",
+      "url": "https://hogwartslukegki.wordpress.com/wp-content/uploads/2025/09/hogwarts-castle-8-towers-plan-map-by-lukegki.png",
+      "path": "external/maps/lukegki/towers.png",
+      "sha256": "8aeb9898a8935c8b0d8d60085e32d9e04c65c64f744569e26f86f3def894165a",
+      "size_bytes": 230729,
+      "source": "https://hogwartslukegki.wordpress.com/floor-plan-maps/towers/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "LukeGki. Original downloaded image: 2048 × 1630 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — dungeons",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/Dungeons.jpg",
+      "path": "external/maps/lexicon/dungeons.jpg",
+      "sha256": "177948554fd09f5a4804f31b4ec708cc1b602d8608cfdaed6de0f52544a0d6fd",
+      "size_bytes": 52716,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-dungeons/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 792 × 612 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — kitchens",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/Kitchens.jpg",
+      "path": "external/maps/lexicon/kitchens.jpg",
+      "sha256": "abae434fa4d4b7b6d30cc39e789e4aa7b36656acc107e6660b329497dff8674a",
+      "size_bytes": 22645,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-dungeons/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 792 × 612 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — ground floor",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/groundfloor.jpg",
+      "path": "external/maps/lexicon/ground-floor.jpg",
+      "sha256": "43e92edebd1aba7a2c15d6a77120cb8a33f2ce47199175705f011fe274ef2593",
+      "size_bytes": 54262,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-ground-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 792 × 612 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — first floor",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/1stFloor.jpg",
+      "path": "external/maps/lexicon/first-floor.jpg",
+      "sha256": "e11e77313294c5dd25395972e29b442805421e1b230788d9133cf830cb8649cb",
+      "size_bytes": 54046,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-first-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 792 × 612 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — second floor",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/2ndFloor.jpg",
+      "path": "external/maps/lexicon/second-floor.jpg",
+      "sha256": "d3e9892b2782065d0e498579cf84ec9320d2b1c85ddfe9054af1fb31678f4e44",
+      "size_bytes": 54471,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-second-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 792 × 612 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — third floor",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/3rdFloor.jpg",
+      "path": "external/maps/lexicon/third-floor.jpg",
+      "sha256": "4c12690b43bcedd913016c92525d03bf719fd4d651460f370b565e7b85dc1f67",
+      "size_bytes": 55429,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-third-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 792 × 612 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — fourth floor",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/4thFloor.jpg",
+      "path": "external/maps/lexicon/fourth-floor.jpg",
+      "sha256": "5839f0d471b2556764f7dfbc90b26b2d4da05e86de25029f2f0d9e0d6e658493",
+      "size_bytes": 67074,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-fourth-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 792 × 612 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — fifth floor",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/5thFloor.jpg",
+      "path": "external/maps/lexicon/fifth-floor.jpg",
+      "sha256": "76b0b6f0fcde0d303d4b5a852bbb0f76ec4c8998f2803af368884412a5adca97",
+      "size_bytes": 50951,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-fifth-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 792 × 612 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — sixth floor",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/6thFloor.jpg",
+      "path": "external/maps/lexicon/sixth-floor.jpg",
+      "sha256": "56b9cee3b7b38ab485c9f3385d647ff2d93e9aedb401c5e2935668be9764f3da",
+      "size_bytes": 45186,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-sixth-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 792 × 612 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — seventh floor",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/7thFloor.jpg",
+      "path": "external/maps/lexicon/seventh-floor.jpg",
+      "sha256": "24361c2eedde6650c4fec5db21f92a6b6de37163b2b2e60a4aed8e14b9e34f4f",
+      "size_bytes": 41762,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-seventh-floor/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 792 × 612 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — 8thfloortowers",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/8thFloorTowers.jpg",
+      "path": "external/maps/lexicon/8thfloortowers.jpg",
+      "sha256": "a5c376b67c015150c9be9f4ef8d87c93532f7d4005defc73738fc2271b83806a",
+      "size_bytes": 41182,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-towers/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 792 × 612 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — 9thfloortowers",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/9thFloorTowers.jpg",
+      "path": "external/maps/lexicon/9thfloortowers.jpg",
+      "sha256": "e902588c08ad40dac79697ce20cb465715f2e5712478a969501a76d785b48555",
+      "size_bytes": 40894,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-towers/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 792 × 612 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — hogwarts environs books",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/hogwarts-map-cm.jpg",
+      "path": "external/maps/lexicon/hogwarts-environs-books.jpg",
+      "sha256": "beb6660deac5eb3daf6ef4480bb5b275df1e7aff3229c1a0c01deb6bddf120dd",
+      "size_bytes": 307273,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-environs-books/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 1600 × 2129 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — hogwarts environs",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2017/06/map-hogwarts-fromjkr-ec.jpg.jpg",
+      "path": "external/maps/lexicon/hogwarts-environs.jpg",
+      "sha256": "61097d3abd398cd17f58b3cb6fc524dd2b3a701d9d268e55877683e57d85777d",
+      "size_bytes": 62460,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-environs/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 600 × 847 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — hogwarts jkrs map",
+      "url": "https://legacy.hp-lexicon.org/images/jkr/jkr-hogwartsmap.JPG",
+      "path": "external/maps/lexicon/hogwarts-jkrs-map.jpg",
+      "sha256": "ca2c87af28ee53b1919c5b5984cc86f0bec82d78bb42dfb995479952c3ac248b",
+      "size_bytes": 203980,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-jkrs-map/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 640 × 480 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — original hogwarts map",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/hogwarts_map.jpg",
+      "path": "external/maps/lexicon/original-hogwarts-map.jpg",
+      "sha256": "68b7b97d89ac8d7879c629fb83a150e439d2cb94bef0df56f2fb9cc69a052567",
+      "size_bytes": 68029,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/original-hogwarts-map/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "The Harry Potter Lexicon and the map's original creator. Original downloaded image: 618 × 631 pixels. Local visual reference only."
+    },
+    {
+      "name": "Hogwarts map — Lexicon — 10thfloorastronomy",
+      "url": "https://www.hp-lexicon.org/wp-content/uploads/2014/06/10thfloorastronomy.jpg",
+      "path": "external/maps/lexicon/10thfloorastronomy.jpg",
+      "sha256": "2bc37bdf360f26c421a15ef092ced8809a63cdee30e9b4f6151dc466df57914d",
+      "size_bytes": 38505,
+      "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-towers/",
+      "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
+      "notes": "Harper Robinson, via The Harry Potter Lexicon. Original downloaded image: 792 × 612 pixels. Working lowercase filename. Local visual reference only."
     }
   ]
 }

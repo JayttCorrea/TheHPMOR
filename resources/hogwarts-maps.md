@@ -37,3 +37,18 @@ Use metres throughout Blender. Begin with real-world reference dimensions for hu
 ## Priority for the first pilot
 
 Chapter 78 is set in a forest near Hogwarts. A convincing, reusable woodland battlefield and broad grounds arrangement will establish most of its visual continuity. Detailed interiors, towers and exact floor plans can follow when they enter a planned shot.
+
+
+## Local map collection
+
+The 29 original map images are downloaded under `external/maps/`, with exact file links, source pages, dimensions, sizes and SHA-256 checksums in the [download manifest](../download_manifest.json). The original PNG, JPEG and animated GIF formats are preserved.
+
+| Local folder | Files | Coverage |
+| --- | ---: | --- |
+| `external/maps/rowling/` | 1 | British Library copy of Rowling's annotated original sketch (369 × 512 pixels). |
+| `external/maps/lukegki/` | 11 | Grounds and Hogsmeade, dungeons and basement, ground through seventh floors, and towers. The eight floor-plan GIFs are 1920 × 1528 and each has eight original animation frames. |
+| `external/maps/lexicon/` | 17 | Harper Robinson's dungeons, kitchens, ground through seventh floors, eighth/ninth towers and tenth-floor Astronomy Tower, plus four alternative grounds and original maps. |
+
+The total download size is approximately 27.3 MB. Use the original maps for visual reference and compare the different layouts when defining the film's own spatial design. The maps remain in ignored local storage and the Git repository contains their download links and attribution information.
+
+To retrieve the collection on another workstation, run `python download_assets.py` from the project directory. The downloader checks every listed file and preserves existing files.
