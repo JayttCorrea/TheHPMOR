@@ -9,6 +9,86 @@
       "source": "https://archive.org/details/hpmor",
       "license": "Local reference material. Adaptation and redistribution rights require clearance.",
       "notes": "Exact edition of the project's original local PDF. Reference material only."
+    },
+    {
+      "name": "Blender Studio Human Base Meshes v1.4.1",
+      "url": "https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip",
+      "path": "external/characters/human_base_meshes_v1.4.1.zip",
+      "sha256": "811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515",
+      "size_bytes": 50643039,
+      "source": "https://www.blender.org/download/demo-files/",
+      "license": "CC0-1.0",
+      "notes": "Native Blender asset library containing realistic and stylized neutral anatomy. Extract the ZIP to use the .blend asset library."
+    },
+    {
+      "name": "MakeHuman neutral base mesh (pinned commit)",
+      "url": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/3dobjs/base.obj",
+      "path": "external/characters/makehuman_base.obj",
+      "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+      "size_bytes": 1749303,
+      "source": "https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/3dobjs/base.obj",
+      "license": "CC0-1.0",
+      "notes": "Neutral editable unrigged OBJ. CC0 asset license documented in MakeHuman LICENSE.md."
+    },
+    {
+      "name": "Tevy Witch Broom v1 (LOD0)",
+      "url": "https://tevy.dev/models/witch-broom/v1/lod0.glb",
+      "path": "external/props/witch_broom_v1.glb",
+      "sha256": "1fd7630c169b2014ffe606997f66617e0b1a995ac52ab0c4766f9a8d17e6e327",
+      "size_bytes": 545868,
+      "source": "https://tevy.dev/models/witch-broom",
+      "license": "CC0-1.0",
+      "notes": "Editable GLB broomstick starter."
+    },
+    {
+      "name": "KayKit wooden wand — Kay Lousberg (via Kitpile)",
+      "url": "https://kitpile.com/download/41",
+      "path": "external/props/kaykit_wooden_wand.glb",
+      "sha256": "2b70c8e67ffb844b8304fa0138e44f0ecde01f9a8096418b7ab7058d2ded34d0",
+      "size_bytes": 22108,
+      "source": "https://kitpile.com/en/assets/wand-41",
+      "license": "CC0-1.0",
+      "notes": "Generic low-poly wand. Original creator and CC0 pack: https://kaylousberg.itch.io/kaykit-adventurers"
+    },
+    {
+      "name": "Tevy Cauldron v1 (LOD0)",
+      "url": "https://tevy.dev/models/cauldron/v1/lod0.glb",
+      "path": "external/props/cauldron_v1.glb",
+      "sha256": "2cb648b1228bbcacd497c249cc9a9a123bf3a515532eab49a49e77e8d14e2197",
+      "size_bytes": 954776,
+      "source": "https://tevy.dev/models/cauldron",
+      "license": "CC0-1.0",
+      "notes": "Cauldron and editable potion geometry."
+    },
+    {
+      "name": "Acorns and oak leaves (Almanac Gardens) v1",
+      "url": "https://cdn.3dassets.dev/assets/22060/v1/model.glb",
+      "path": "external/props/acorns_and_oak_leaves_v1.glb",
+      "sha256": "4bc0c93a04f55ddb7a2b3ddc74395412e29c77abbf81407e75af7cf63f233a07",
+      "size_bytes": 34412,
+      "source": "https://3dassets.dev/assets/almanac-gardens-acorn-cluster-51cfdc1d",
+      "license": "CC0-1.0",
+      "notes": "Potions ingredient starter. Adjust scale to the intended scene. Source reports AI-assisted creation."
+    },
+    {
+      "name": "Dense Temperate Forest Flora starter scene v1",
+      "url": "https://cdn.3dassets.dev/assets/28437/v1/model.glb",
+      "path": "external/environment/temperate_forest_starter_v1.glb",
+      "sha256": "f964eee7e8d2a7b90a057c41aa62e05b7a5fc16a9f9f5fc1e74da3277176e650",
+      "size_bytes": 4290164,
+      "source": "https://3dassets.dev/packs/dense-temperate-forest-flora",
+      "license": "CC0-1.0",
+      "notes": "Modular woodland blockout in one GLB. Source reports AI-assisted creation."
+    },
+    {
+      "name": "Tevy Half-Buried Granite Boulder v1 (LOD0)",
+      "url": "https://tevy.dev/models/half-buried-boulder/v1/lod0.glb",
+      "path": "external/environment/granite_boulder_v1.glb",
+      "sha256": "54f728c378ab31533f703bb176b7d17136e8bfa89f2979ef3f74e07dd7ae1928",
+      "size_bytes": 1237096,
+      "source": "https://tevy.dev/models/half-buried-boulder",
+      "license": "CC0-1.0",
+      "notes": "Forest ground obstacle and set-dressing model."
     }
   ]
 }

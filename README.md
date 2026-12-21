@@ -35,3 +35,7 @@ python download_assets.py --check
 ```
 
 The original HPMOR PDF is listed first and uses the existing `hpmor.pdf` location for compatibility. New externally hosted files belong under `external/`. Each entry needs a direct HTTPS download URL, destination path, exact size in bytes, SHA-256 checksum and source/license information.
+
+## Production resources
+
+Browse the [resource catalog](resources/README.md) for Hogwarts maps, free model sources, neutral character bases and reusable pilot assets.
