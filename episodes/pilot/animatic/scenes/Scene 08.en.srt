@@ -1,0 +1,15 @@
+1
+00:00:00,600 --> 00:00:04,000
+Dragon tries to creep closer.
+
+2
+00:00:05,200 --> 00:00:07,700
+Hermione has seen Draco.
+
+3
+00:00:08,600 --> 00:00:11,800
+General against general.
+
+4
+00:00:12,400 --> 00:00:15,600
+Draco: Why is she so angry?

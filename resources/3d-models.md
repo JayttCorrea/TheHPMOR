@@ -64,3 +64,18 @@ These catalog links are useful source options. Certain creators distribute free 
 5. Save the approved, project-created derivative as an organized `.blend` in the project's asset library and record its source asset, version, license and changes. Maintain a thumbnail or preview for review.
 
 The first priorities for Chapter 78 are the three army commanders and uniform system, Neville and Goyle for the aerial pursuit, the broom, the wand, the forest chase environment and the potion ingredients and cauldron. Supporting character and crowd variations can follow the approved shot breakdown.
+
+## Additional neutral human modeling references
+
+Four original [Mint CC0](https://mint.gg/free-3d-models/collection/base-meshes-and-mannequins) GLBs were downloaded and verified by importing them in Blender 5.3. They are kept in `external/characters/base-models/`, with one file per model.
+
+| File | Source | Triangles | Project selection |
+| --- | --- | ---: | --- |
+| man.glb | [Male T-pose](https://mint.gg/free-3d-models/male-base-mesh-t-pose) | 18,626 | Adult man reference |
+| woman.glb | [Female T-pose](https://mint.gg/free-3d-models/female-base-mesh-t-pose) | 19,558 | Adult woman reference |
+| boy.glb | [Boy base body mesh](https://mint.gg/free-3d-models/boy-base-body-mesh) | 18,726 | Rejected for oversized head |
+| girl.glb | [Girl base body mesh](https://mint.gg/free-3d-models/girl-base-body-mesh) | 19,852 | Selected shared child reference for boys and girls |
+
+The four faceless meshes are AI-generated, have independent triangle topology, and include basic clothing fused into the body surface. They are useful as neutral visual references. The director selected the smaller-headed source (girl.glb) as the common child base for students of both sexes. Preserve a single topology and rig in the production derivative, with adjustable proportions, individual faces, hair and clothing. The original file name is retained for provenance. Comparison.png is a locally rendered neutral preview with illustrative character heights; original GLBs preserve source scale.
+
+For the shared animation and sculpting foundation, also download [MPFB v2.0.18](https://extensions.blender.org/add-ons/mpfb/), saved as `external/characters/base-models/mpfb-v2.0.18.zip`. The MPFB extension is GPL-3.0-or-later and its core base mesh and morph targets are CC0 ([license information](https://github.com/makehumancommunity/makehuman-static-website/blob/master/content/MPFB/FAQ/is_it_really_free.md)). It offers age, gender and body sliders with a common topology, so the three selected body categories can share a mesh structure if the MPFB topology fits the approved silhouettes. The archive contains the original mesh and targets. Installation and character generation are future steps.

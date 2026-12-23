@@ -559,7 +559,7 @@ scene = bpy.context.scene; scene.render.engine = 'BLENDER_EEVEE'
 scene.view_settings.view_transform = 'Standard'; scene.view_settings.look = 'None'
 if scene.world: scene.world.use_nodes = False; scene.world.color = (0, 0, 0)
 for side, tag in ((1, 'L'), (-1, 'R')):
-    turns, stops = 32, [0, 6, 12, 17, 23, 29, 34, 38, 44, 50, 62, 75, 90, 105, 120, 135, 150, 165]
+    turns, stops = 32, [0, 6, 12, 18, 25, 32, 38, 42, 47, 50, 62, 75, 90, 105, 120, 135, 150, 165]
     pts, quads, mats = [Vector((0, -1, 0))], [], []
     for a in stops[1:]:
         for k in range(turns):
@@ -576,6 +576,99 @@ for side, tag in ((1, 'L'), (-1, 'R')):
     em = bmesh.new(); em.from_mesh(m); bmesh.ops.recalc_face_normals(em, faces=em.faces[:]); em.to_mesh(m); em.free()
     e = bpy.data.objects.new('Eye ' + tag, m); bpy.context.scene.collection.objects.link(e)
     e.location = (Vector((BALL.x * side, BALL.y, BALL.z)) - LIFT) * SCALE; e.rotation_euler.z = radians(9 * side); e.parent = body
+EYE_IDS = index[EYE0 + 12], index[EYE0 + 24]; MOUTH_IDS = [index[FANS[-1] + 1 + 12 * k] for k in range(3)]; SMOOTH = 3
+# ---------------------------------------------------------------- face proportions (project lead's guide lines)
+# Head height is split 1/2 to the eye line and ear tops, 3/4 to the nose and ear bottoms, 7/8 to just under the
+# mouth, 1 to the chin. Works on the finished cage, so the loops above stay as they are.
+from mathutils.kdtree import KDTree as _KD
+TOP, CHIN = 1.8, 1.373
+def bell(d, r): return exp(-(d / r) ** 2)
+def line(points, s):                           # smooth-ended lookup
+    if s <= points[0][0]: return points[0][1]
+    for (a, u), (b_, v) in zip(points, points[1:]):
+        if s <= b_: return u + (v - u) * (s - a) / (b_ - a)
+    return points[-1][1]
+cage = [v.co / SCALE + LIFT for v in mesh.vertices]
+RISE = [(1.396,0), (1.427,.012), (1.457,.021), (1.472,.021), (1.505,.012), (1.535,0)]     # nose and mouth move up
+def reshape(p):
+    s = 1 if p.x > 0 else -1; x, y, z = abs(p.x), p.y, p.z
+    if z < 1.345: return p
+    ear = ease((x - .118) / .025) * ease((1.75 - sqrt(((y - .050) / .042) ** 2 + ((z - 1.515) / .062) ** 2)) / .75)
+    z += ((1.533 - 1.515) + (z - 1.515) * -.06) * ear
+    if y < 0: z += line(RISE, p.z) * ease((-.03 - y) / .06) * ease((.078 - x) / .045)
+    y -= .006 * bell(x, .013) * bell(z - 1.492, .013) * ease((-.1 - y) / .04)                           # small pointed nose
+    x -= .0055 * bell(z - 1.585, .030) * ease((x - .09) / .04) * ease((.0 - y) / .05)                  # eye hollow in the outline
+    return Vector((x * s, y, z))
+cage = [reshape(p) for p in cage]
+near_ = [[] for _ in cage]
+for e in mesh.edges: a, b_ = e.vertices; near_[a].append(b_); near_[b_].append(a)
+twin = _KD(len(mesh.vertices))
+for v in mesh.vertices: twin.insert(v.co, v.index)
+twin.balance(); other = [twin.find(Vector((-v.co.x, v.co.y, v.co.z)))[1] for v in mesh.vertices]
+# eye opening: twelve points from the inner bottom corner round the outside, as (across, up)
+EYE_C = (.0785, 1.5600)
+EYE_SHAPE = [(-.022,-.0195), (-.006,-.0245), (.012,-.0245), (.027,-.0180), (.0365,-.0060), (.0390,.0085), (.0300,.0200), (.0130,.0262), (-.0070,.0258), (-.0235,.0175), (-.0335,.0030), (-.0315,-.0120)]
+LASHES = [(-.002,-.003), (0,-.003), (.001,-.003), (.003,-.002), (.0085,.0010), (.0115,.0075), (.0060,.0100), (.0015,.0085), (-.0010,.0066), (-.0022,.0042), (-.0024,.0010), (-.002,-.001)]
+EDGE12, IN12 = [list(range(a, a + 12)) for a in EYE_IDS]            # lash edge, lid edge
+known = {*EDGE12, *IN12}; BLOCK12 = [next(j for j in near_[i] if j not in known) for i in EDGE12]
+ball = BALL
+def fit_plane(points):                         # y of the face round the eye as a quadratic in x and z
+    import numpy as np
+    f = lambda x, z: [1, x, z, x * x, x * z, z * z]
+    k = np.linalg.lstsq(np.array([f(p.x - ball.x, p.z - ball.z) for p in points]), np.array([p.y for p in points]), rcond=None)[0]
+    return lambda x, z: float(np.dot(k, f(x - ball.x, z - ball.z)))
+skin_y = fit_plane([p for i, p in enumerate(cage) if i not in known and p.x > .015 and p.y < -.06 and .055 < ((p.x - EYE_C[0]) ** 2 + (p.z - EYE_C[1]) ** 2) ** .5 < .095])
+def on_eye(x, z, gap):
+    q = (RADIUS + gap) ** 2 - (x - ball.x) ** 2 - (z - ball.z) ** 2; y = skin_y(x, z)
+    return Vector((x, min(ball.y - sqrt(q), y + .004) if q > 0 else y, z))
+goal = {}
+for k in range(12):
+    (u, v), (du, dv) = EYE_SHAPE[k], LASHES[k]; x, z = EYE_C[0] + u, EYE_C[1] + v
+    goal[IN12[k]] = on_eye(x, z, .0016); goal[EDGE12[k]] = on_eye(x + du, z + dv, .0062)
+    r = Vector((u, v)).normalized()
+    a, c = max(.0150, x + du + r.x * .017), z + dv + r.y * .017; goal[BLOCK12[k]] = Vector((a, skin_y(a, c), c))
+for i in BLOCK12: goal[i] = cage[i].lerp(goal[i], .75)
+SOFT12 = set(BLOCK12)
+for i, p in goal.items(): cage[i] = p.copy()
+# mouth: one ink line, no painted lips
+LIP12, MID12, SLIT12 = [list(range(a, a + 12)) for a in MOUTH_IDS]
+mz = sum(cage[i].z for i in SLIT12) / 12
+for ids, w, h_ in ((LIP12, .0285, .0060), (MID12, .0245, .0017), (SLIT12, .0234, .0007)):
+    for k, i in enumerate(ids): a = radians(-90 + 180 * k / 11); cage[i].x, cage[i].z = w * cos(a) if k not in (0, 11) else 0, mz + h_ * sin(a)
+for i in range(len(cage)):                     # mirror
+    if cage[i].x > 1e-5: cage[other[i]] = Vector((-cage[i].x, cage[i].y, cage[i].z))
+    elif other[i] == i: cage[i].x = 0
+# relax the skin between the features, then make the smoothed lids pass through the drawn points
+free = [i for i, p in enumerate(cage) if p.z > 1.405 and p.y < .02 and abs(p.x) < .125 and i not in goal and other[i] not in goal and i not in {*LIP12, *MID12, *SLIT12} and other[i] not in {*LIP12, *MID12, *SLIT12}]
+pocket = {i for i in free if (Vector((abs(cage[i].x), cage[i].y, cage[i].z)) - ball).length < RADIUS + .0045 and cage[i].y > -.155}
+free = [i for i in free if i not in pocket]
+for _ in range(SMOOTH):
+    for step in (.45, -.47):
+        new = {i: cage[i].lerp(sum((cage[j] for j in near_[i]), Vector()) / len(near_[i]), step) for i in free}
+        for i, q in new.items(): cage[i] = q
+for v, p in zip(mesh.vertices, cage): v.co = (p - LIFT) * SCALE
+others_ = [(m, m.show_viewport) for m in body.modifiers if m.type != 'SUBSURF']
+for m, _ in others_: m.show_viewport = False
+tight = {i: p for i, p in goal.items() if i not in SOFT12}
+for _ in range(14):
+    mesh.update(); bpy.context.view_layer.update(); ev = body.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+    for i, p in tight.items():
+        d = ((p - LIFT) * SCALE - ev.vertices[i].co) * .7; mesh.vertices[i].co += d; j = other[i]; mesh.vertices[j].co = Vector((-1, 1, 1)) * mesh.vertices[i].co
+for m, on in others_: m.show_viewport = on
+band = {*MID12, *SLIT12}; band |= {other[i] for i in band}; slots_ = [m.name for m in mesh.materials]
+for f in mesh.polygons:
+    if mesh.materials[f.material_index].name == 'Lips': f.material_index = slots_.index('Lash') if set(f.vertices) <= band else slots_.index('Skin')
+mesh.update()
+part = mesh.attributes.new('Face part', 'INT', 'POINT')         # names the lid and mouth points for the rig; right side +100
+for start, ids in ((1, IN12), (21, EDGE12), (41, LIP12), (61, MID12), (81, SLIT12)):
+    for k, i in enumerate(ids):
+        part.data[i].value = start + k
+        if other[i] != i: part.data[other[i]].value = start + k + 100
+body.modifiers['Outline'].show_viewport = False; bpy.context.view_layer.update()
+fine = bmesh.new(); fine.from_mesh(body.evaluated_get(bpy.context.evaluated_depsgraph_get()).data); fine.faces.ensure_lookup_table(); ft = BVHTree.FromBMesh(fine)
+fh = [(i, j) for i, j in ft.overlap(ft) if i < j and not set(fine.faces[i].verts) & set(fine.faces[j].verts)]
+print('CHECK final surface crossings', len(fh), sorted({tuple(round(q, 2) for q in fine.faces[i].calc_center_median() / SCALE + LIFT) for i, j in fh})[:12])
+fine.free(); body.modifiers['Outline'].show_viewport = True
 bpy.context.view_layer.objects.active = body; body.select_set(True)
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
 bpy.ops.uv.unwrap(method='ANGLE_BASED', margin=.004); bpy.ops.object.mode_set(mode='OBJECT')

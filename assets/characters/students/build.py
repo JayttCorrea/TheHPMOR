@@ -1,7 +1,9 @@
 """Build a linked student library in a fresh Blender process. See README.md."""
-import bpy as b, sys, json, math, random
+import bpy as b, bmesh, sys, json, math, random
+import hashlib
 from math import sin,cos,pi
 from mathutils import Vector, Euler
+from mathutils.bvhtree import BVHTree
 from pathlib import Path
 
 here=Path(__file__).resolve().parent
@@ -10,13 +12,59 @@ if target.exists():
     raise FileExistsError('Use an empty staging folder to preserve local edits.')
 cast=json.loads((here/'cast.json').read_text(encoding='utf8'))
 base=Path(sys.argv[sys.argv.index('--')+1])
+hand_library=Path(sys.argv[sys.argv.index('--')+2])
 b.ops.wm.read_factory_settings(use_empty=True)
 scene=b.context.scene
 scene.unit_settings.system='METRIC'
-with b.data.libraries.load(str(base)) as (available, selected):
-    selected.objects=['GEO-body_male_stylized']
-source=selected.objects[0].data
-source.name='Student | shared anatomy'
+# Map the established costume and rig landmarks onto the selected child proportions.
+old_heights=(0,.12,.30,.51,.78,.95,1.18,1.37,1.435,1.48,1.81)
+child_heights=(0,.105,.23,.39,.67,.855,1.06,1.235,1.31,1.365,1.80)
+def interpolate(value, inputs, outputs):
+    for i in range(len(inputs)-1):
+        if value<=inputs[i+1] or i==len(inputs)-2:
+            t=(value-inputs[i])/(inputs[i+1]-inputs[i])
+            return outputs[i]+t*(outputs[i+1]-outputs[i])
+def head_factor(z):
+    return max(0,min(1,(z-1.40)/.08))
+def arm_offset(x,z):
+    return -.029*max(0,min(1,(abs(x)-.24)/.14))*max(0,min(1,(1.33-z)/.22))
+def fit_point(x,y,z):
+    k=head_factor(z)
+    return (x*(1.16+.16*k),y*(1.17+.18*k)+arm_offset(x,z),
+            interpolate(z,old_heights,child_heights))
+def unfit_point(x,y,z):
+    h=interpolate(z,child_heights,old_heights)
+    k=head_factor(h)
+    old_x=x/(1.16+.16*k)
+    return old_x,(y-arm_offset(old_x,h))/(1.17+.18*k),h
+
+b.ops.import_scene.gltf(filepath=str(base))
+imported=[o for o in b.context.selected_objects if o.type=='MESH']
+assert len(imported)==1, 'Expected the original single-mesh child GLB.'
+original=imported[0]
+source=original.data.copy()
+source.name='Student | shared child anatomy'
+source['Source']='Mint Girl Base Body Mesh (CC0)'
+source['Source SHA256']=hashlib.sha256(base.read_bytes()).hexdigest()
+points=[original.matrix_world @ v.co for v in source.vertices]
+lo=Vector(tuple(min(v[i] for v in points) for i in range(3)))
+hi=Vector(tuple(max(v[i] for v in points) for i in range(3)))
+center=Vector(((lo.x+hi.x)/2,(lo.y+hi.y)/2,lo.z))
+factor=1.8/(hi.z-lo.z)
+for vertex,point in zip(source.vertices,points):
+    vertex.co=(point-center)*factor
+b.data.objects.remove(original,do_unlink=True)
+source.materials.clear()
+# Weld imported UV-seam duplicates so sculpting and skinning remain continuous.
+bm=bmesh.new()
+bm.from_mesh(source)
+bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=0.00001)
+bm.to_mesh(source)
+bm.free()
+source.update()
+# Preserve the selected blank face. Expression details are painted RGBA layers.
+def gaussian(x,z,cx,cz,rx,rz):
+    return math.exp(-((x-cx)/rx)**2-((z-cz)/rz)**2)
 def collection(name):
     c=b.data.collections.new(name)
     scene.collection.children.link(c)
@@ -42,10 +90,10 @@ rig=obj('Rig',arm)
 b.context.view_layer.objects.active=rig
 rig.select_set(True)
 b.ops.object.mode_set(mode='EDIT')
-def bone(name,a,z,parent=None):
+def bone(name,a,z,parent=None,native=False):
     e=arm.edit_bones.new(name)
-    e.head=a
-    e.tail=z
+    e.head=a if native else fit_point(*a)
+    e.tail=z if native else fit_point(*z)
     if parent:
         e.parent=arm.edit_bones[parent]
 bone('Root',(0,0,0),(0,0,.18))
@@ -53,17 +101,17 @@ bone('Pelvis',(0,0,.78),(0,0,.95),'Root')
 bone('Spine',(0,0,.95),(0,0,1.18),'Pelvis')
 bone('Chest',(0,0,1.18),(0,0,1.41),'Spine')
 bone('Head',(0,0,1.435),(0,0,1.81),'Chest')
-bone('Jaw',(0,-.06,1.56),(0,-.06,1.61),'Head')
+bone('Jaw',(0,-.065,1.405),(0,-.065,1.475),'Head',True)
 for s,side in [(1,'.L'),(-1,'.R')]:
-    bone('Smile'+side,(s*.035,-.14,1.54),(s*.035,-.14,1.56),'Head')
+    bone('Smile'+side,(s*.041,-.166,1.421),(s*.041,-.166,1.445),'Head',True)
     bone('Upper arm'+side,(s*.18,0,1.37),(s*.317,.032,1.137),'Chest')
     bone('Forearm'+side,(s*.317,.032,1.137),(s*.395,-.005,.92),'Upper arm'+side)
     bone('Hand'+side,(s*.395,-.005,.92),(s*.4,-.03,.77),'Forearm'+side)
     bone('Thigh'+side,(s*.083,0,.835),(s*.085,-.025,.51),'Pelvis')
     bone('Shin'+side,(s*.085,-.025,.51),(s*.1,.01,.105),'Thigh'+side)
     bone('Foot'+side,(s*.1,.01,.105),(s*.11,-.145,.053),'Shin'+side)
-    bone('Eye'+side,(s*.04066,-.0843,1.63),(s*.04066,-.1243,1.63),'Head')
-    bone('Brow'+side,(s*.046,-.146,1.671),(s*.046,-.146,1.694),'Head')
+    bone('Eye'+side,(s*.060,-.153,1.565),(s*.060,-.195,1.565),'Head',True)
+    bone('Brow'+side,(s*.062,-.178,1.616),(s*.062,-.178,1.643),'Head',True)
 b.ops.object.mode_set(mode='OBJECT')
 arm.display_type='STICK'
 rig.show_in_front=True
@@ -115,36 +163,50 @@ def smooth(m):
 body=obj('Base',source)
 smooth(source)
 exposed=body.vertex_groups.new(name='Visible in uniform')
-exposed.add([v.index for v in source.vertices if (v.co.z>1.355 and (abs(v.co.x)<.081 or v.co.z>1.46)) or
-             (abs(v.co.x)>.32 and v.co.z<.955)],1,'REPLACE')
+exposed.add([v.index for v in source.vertices if
+             v.co.z>1.295 and (abs(v.co.x)<.09 or v.co.z>1.35)],1,'REPLACE')
 mask=body.modifiers.new('Hide covered anatomy','MASK')
 mask.vertex_group=exposed.name
-bind(body,anatomy)
+def child_weights(x,y,z):
+    if z>1.35:
+        return {'Head':1}
+    return anatomy(*unfit_point(x,y,z))
+bind(body,child_weights)
+face_surface=BVHTree.FromPolygons([v.co for v in source.vertices],
+                                  [tuple(p.vertices) for p in source.polygons])
+def face_y(x,z):
+    point,_,_,_=face_surface.ray_cast(Vector((x,-.5,z)),Vector((0,1,0)))
+    return point.y if point else -.16
 
 # Each garment is an editable set of elliptical rings. Ring = z, x, y, half-width, depth.
 shared=[]
-def piece(name,V,F,color,driver='Head',sub=1,common=True):
+def piece(name,V,F,color,driver='Head',sub=1,common=True,native=False):
     m=b.data.meshes.new(name)
     m.from_pydata(V,[],F)
     m.update()
     smooth(m)
     o=obj(name,m)
     bind(o,driver if callable(driver) else lambda *p:{driver:1})
+    if not native:
+        for v in m.vertices:
+            v.co=fit_point(*v.co)
     if sub:
         mod=o.modifiers.new('Smooth silhouette','SUBSURF')
         mod.levels=mod.render_levels=sub
     if common: shared.append((o,name,color))
     else:tint(o,color)
     return o
-def loft(name,rings,color,driver='Head',n=20,common=True):
+def loft(name,rings,color,driver='Head',n=20,common=True,sheet=True):
     V=[(x+a*cos(i*2*pi/n),y+d*sin(i*2*pi/n),z) for z,x,y,a,d in rings for i in range(n)]
-    F=[tuple(reversed(range(n))),tuple(range(len(V)-n,len(V)))]
+    F=[] if sheet else [tuple(reversed(range(n))),tuple(range(len(V)-n,len(V)))]
     for k in range(0,len(V)-n,n):
         for i in range(n):
             j=(i+1)%n
             F.append((k+i,k+j,k+n+j,k+n+i))
-    return piece(name,V,F,color,driver,1,common)
-def oval(name,centre,radii,color,driver='Head',rotation=(0,0,0),common=True):
+    result=piece(name,V,F,color,driver,1,common)
+    if sheet:result.data['Construction']='Open, single-surface cloth'
+    return result
+def oval(name,centre,radii,color,driver='Head',rotation=(0,0,0),common=True,native=False):
     V=[];F=[]
     R=Euler(rotation).to_matrix()
     for j in range(11):
@@ -157,7 +219,21 @@ def oval(name,centre,radii,color,driver='Head',rotation=(0,0,0),common=True):
                 u=(i+1)%16
                 F.append((k+i,k+u,k+16+u,k+16+i))
     F.extend([tuple(reversed(range(16))),tuple(range(160,176))])
-    return piece(name,V,F,color,driver,1,common)
+    return piece(name,V,F,color,driver,1,common,native)
+
+# Reuse the detailed hands from the earlier library for grips and gestures.
+# The selected source's simplified hands stay in the non-destructive body mask.
+with b.data.libraries.load(str(hand_library)) as (available,selected):
+    selected.objects=['GEO-body_male_stylized']
+hand_source=selected.objects[0].data
+for s,side in [(1,'.L'),(-1,'.R')]:
+    indices=[v.index for v in hand_source.vertices if s*v.co.x>.30 and v.co.z<.985]
+    remap={index:i for i,index in enumerate(indices)}
+    faces=[tuple(remap[i] for i in polygon.vertices) for polygon in hand_source.polygons
+           if all(i in remap for i in polygon.vertices)]
+    hand=piece('Hand'+side,[hand_source.vertices[i].co.copy() for i in indices],
+               faces,'skin',anatomy,0)
+    hand.data['Source']='Blender Studio Human Base Meshes v1.4.1 (CC0)'
 
 coat='344B49'
 cloth=material(coat)
@@ -182,87 +258,219 @@ connect(ramp.outputs['Color'],nodes.get('Principled BSDF').inputs['Base Color'])
 dark='202C33'
 leather='4C3631'
 brass='E1B56A'
-loft('Field coat',[(z,0,y,a,d) for z,y,a,d in [
-(.76,-.01,.184,.132),(.77,-.01,.187,.134),(.87,-.008,.16,.128),(.96,-.02,.157,.137),
-(1.01,-.02,.162,.139),(1.18,-.018,.194,.158),(1.33,0,.217,.15),
-(1.40,0,.214,.124),(1.45,0,.135,.089),(1.46,0,.068,.065)]],coat,spine)
+
+# Single-layer clothing: the source body is hidden underneath. All hem edges
+# remain open and the garments have no Solidify modifier or thickness.
+coat_obj=loft('Field coat',[(z,0,y,a,d) for z,y,a,d in [
+(.76,-.01,.166,.114),(.78,-.01,.168,.116),(.87,-.008,.146,.113),
+(.96,-.02,.143,.119),(1.01,-.02,.147,.122),(1.18,-.018,.176,.142),
+(1.33,0,.195,.130),(1.40,0,.191,.109),(1.45,0,.124,.082),(1.46,0,.068,.065)]],coat,spine)
 def band(name,z,w,d,h,c,driver=spine,x=0,y=-.01):
-    loft(name,[(z+t*h,x,y,w,d) for t in (-.5,-.44,.44,.5)],c,driver)
-band('Belt',.933,.171,.15,.064,leather,y=-.017)
-band('Collar',1.44,.116,.107,.079,'team','Chest')
-band('Collar piping',1.471,.118,.109,.012,dark,'Chest')
-band('Hem',.79,.189,.137,.024,'team')
-oval('Buckle',(0,-.17,.933),(.043,.012,.028),brass,spine)
+    return loft(name,[(z+t*h,x,y,w,d) for t in (-.5,-.44,.44,.5)],c,driver)
+belt=band('Belt',.933,.154,.133,.057,leather,y=-.017)
+band('Collar',1.44,.108,.096,.063,'team','Chest')
+band('Collar piping',1.469,.110,.098,.010,dark,'Chest')
+band('Hem',.786,.17,.119,.020,'team')
+
+def mesh_surface(o):
+    return BVHTree.FromPolygons([v.co for v in o.data.vertices],
+                               [tuple(p.vertices) for p in o.data.polygons])
+coat_surface=mesh_surface(coat_obj)
+belt_surface=mesh_surface(belt)
+def onto(surface,x,z,offset=.004):
+    hit,_,_,_=surface.ray_cast(Vector((x,-.7,z)),Vector((0,1,0)))
+    return hit.y-offset if hit else -.18
+def flat_disc(name,surface,center,rx,rz,color,shape=24,common=True,driver='Chest',offset=.005):
+    x,z=center
+    V=[(x,onto(surface,x,z,offset),z)]
+    for i in range(shape):
+        a=2*pi*i/shape
+        xx=x+rx*sin(a); zz=z+rz*cos(a)
+        V.append((xx,onto(surface,xx,zz,offset),zz))
+    return piece(name,V,[(0,1+(i+1)%shape,1+i) for i in range(shape)],color,driver,0,common,True)
+flat_disc('Buckle',belt_surface,(0,fit_point(0,0,.933)[2]),.038,.019,brass,driver='Spine')
 for j in range(5):
-    oval('Button '+str(j),(0,[-.165,-.174,-.177,-.168,-.15][j],1.018+j*.082),(.011,.009,.011),brass,spine)
+    flat_disc('Button '+str(j),coat_surface,(0,fit_point(0,0,1.018+j*.080)[2]),.010,.010,brass,driver='Spine')
+
 for s,side in [(1,'.L'),(-1,'.R')]:
     loft('Sleeve'+side,[(z,s*x,y,w,d) for z,x,y,w,d in [
-    (.90,.392,-.008,.057,.063),(.92,.392,-.008,.061,.066),(1.02,.36,.02,.075,.08),
-    (1.12,.323,.034,.071,.079),(1.14,.319,.033,.082,.086),(1.20,.29,.02,.073,.079),
-    (1.35,.203,.002,.092,.112),(1.407,.184,0,.084,.094),(1.434,.171,0,.04,.06)]],coat,sleeve)
-    band('Cuff'+side,.928,.066,.07,.053,'team',sleeve,s*.39,-.004)
-    oval('Epaulette'+side,(s*.201,0,1.419),(.087,.096,.031),'team',sleeve,(0,s*.46,0))
-    oval('Shoulder stud'+side,(s*.155,-.038,1.46),(.01,.01,.007),brass,sleeve)
-    band('Pouch'+side,.925,.049,.041,.111,'664A38',spine,s*.124,-.118)
-    band('Pouch flap'+side,.951,.052,.044,.048,leather,spine,s*.124,-.118)
-    oval('Snap'+side,(s*.124,-.162,.944),(.008,.005,.008),brass,spine)
+        (.90,.392,-.008,.050,.053),(.92,.392,-.008,.054,.055),(1.02,.36,.02,.062,.067),
+        (1.12,.323,.034,.065,.067),(1.14,.319,.033,.068,.072),(1.20,.29,.02,.064,.069),
+        (1.35,.203,.002,.082,.095),(1.385,.164,0,.065,.078),(1.401,.107,0,.047,.057)]],coat,sleeve)
+    band('Cuff'+side,.928,.060,.061,.044,'team',sleeve,s*.39,-.004)
+    loft('Epaulette'+side,[(1.349,s*.204,0,.085,.098),(1.375,s*.176,0,.075,.089),
+                          (1.399,s*.108,0,.050,.060)],'team',sleeve,n=20)
     loft('Trouser'+side,[(z,s*x,y,w,d) for z,x,y,w,d in [
-    (.21,.10,.02,.066,.071),(.29,.1,.016,.075,.08),(.32,.1,.01,.084,.09),
-    (.36,.1,.01,.073,.081),(.48,.09,-.01,.073,.08),(.5,.09,-.017,.081,.088),
-    (.53,.09,-.016,.075,.08),(.75,.086,-.008,.089,.105),(.86,.082,0,.09,.11)]],dark,leg)
-    band('Boot shaft'+side,.205,.072,.082,.2,leather,leg,s*.101,.01)
-    band('Boot trim'+side,.289,.077,.088,.042,dark,leg,s*.101,.01)
-    oval('Boot'+side,(s*.107,-.05,.084),(.086,.164,.083),leather,'Foot'+side)
-    band('Sole'+side,.026,.088,.167,.047,'181E23','Foot'+side,s*.107,-.05)
-    oval('Eye'+side,(s*.04066,-.0843,1.63),(.0385,.037,.0385),'FFF6EA','Eye'+side)
-    oval('Iris'+side,(s*.04066,-.120,1.631),(.017,.005,.018),'eyes','Eye'+side)
-    oval('Pupil'+side,(s*.04066,-.124,1.631),(.009,.003,.011),'181722','Eye'+side)
-    oval('Glint'+side,(s*.04066-.005,-.127,1.637),(.0038,.002,.0038),'FFFFFF','Eye'+side)
-    oval('Brow'+side,(s*.046,-.144,1.668),(.035,.008,.006),'brows','Brow'+side,(0,0,-s*.28))
-oval('Patch',(.095,-.138,1.274),(.053,.013,.054),dark,'Chest',(0,0,.39))
-oval('Patch field',(.099,-.15,1.274),(.045,.006,.046),'team','Chest',(0,0,.39))
+        (.21,.10,.02,.060,.064),(.29,.1,.016,.065,.070),(.32,.1,.01,.072,.076),
+        (.36,.1,.01,.067,.073),(.48,.09,-.01,.064,.071),(.5,.09,-.017,.072,.078),
+        (.53,.09,-.016,.069,.074),(.75,.081,-.008,.073,.087),(.86,.077,0,.073,.093)]],dark,leg)
+    band('Boot shaft'+side,.205,.067,.077,.20,leather,leg,s*.101,.01)
+    band('Boot trim'+side,.289,.070,.081,.035,dark,leg,s*.101,.01)
+    loft('Boot'+side,[(z,s*.107,y,w,d) for z,y,w,d in [
+        (.015,-.050,.082,.159),(.040,-.050,.083,.159),
+        (.085,-.052,.080,.152),(.116,-.015,.072,.105),(.145,.008,.063,.072)]],
+        leather,'Foot'+side)
+    band('Sole'+side,.024,.085,.163,.037,dark,'Foot'+side,s*.107,-.05)
+flat_disc('Patch',coat_surface,(.108,fit_point(0,0,1.274)[2]),.053,.052,dark,offset=.007)
+flat_disc('Patch field',coat_surface,(.108,fit_point(0,0,1.274)[2]),.043,.042,'team',offset=.010)
 
 def badge(team):
-    # Team shapes are linked across wearers, separate from the jacket.
     n={'Chaos':4,'Dragon':3,'Sunshine':16}[team]
-    V=[(.103,-.157,1.274)]
+    x=.108
+    z=fit_point(0,0,1.274)[2]
+    V=[(x,onto(coat_surface,x,z,.016),z)]
     for i in range(n):
         a=2*pi*i/n
-        r=.032 if n!=16 or i%2==0 else .017
-        V.append((.103+r*sin(a),-.157+.38*r*sin(a),1.274+r*cos(a)))
-    piece('Badge '+team,V,[(0,1+(i+1)%n,1+i) for i in range(n)],'FFF3CB','Chest',0,False)
+        r=.030 if n!=16 or i%2==0 else .016
+        xx=x+r*sin(a);zz=z+r*cos(a)
+        V.append((xx,onto(coat_surface,xx,zz,.016),zz))
+    return piece('Badge '+team,V,[(0,1+(i+1)%n,1+i) for i in range(n)],'FFF3CB','Chest',0,False,True)
+
+# Face overlays are UV-mapped zero-thickness surfaces following the shared head.
+def set_uv(o,coords):
+    layer=o.data.uv_layers.new(name='Texture UV')
+    for loop in o.data.loops:
+        layer.data[loop.index].uv=coords[loop.vertex_index]
+def face_decal(name,x,z,w,h,role):
+    V=[];F=[];UV=[]
+    n=13
+    for j in range(n):
+        for i in range(n):
+            u=i/(n-1);v=j/(n-1)
+            xx=x+w*(u-.5);zz=z+h*(v-.5)
+            V.append((xx,face_y(xx,zz)-.0027,zz));UV.append((u,v))
+            if i and j:
+                k=(j-1)*n+i-1
+                F.append((k,k+1,k+n+1,k+n))
+    o=piece(name,V,F,role,'Head',0,True,True)
+    set_uv(o,UV)
+    o.data['Construction']='Single-surface texture decal'
+    return o
+face_decal('Eye.L',.060,1.578,.111,.116,'eye_l')
+face_decal('Eye.R',-.060,1.578,.111,.116,'eye_r')
+face_decal('Mouth',0,1.426,.126,.100,'mouth')
+face_decal('Nose detail',0,1.498,.066,.101,'nose')
+
+def texture_material(label,filename,rig=None,control=None,tint_color=None,tile_count=1):
+    mat=b.data.materials.new(label)
+    mat.diffuse_color=(.7,.7,.7,1)
+    mat.surface_render_method='DITHERED'
+    tree=mat.node_tree
+    nodes=tree.nodes
+    links=tree.links
+    shader=nodes.get('Principled BSDF')
+    shader.inputs['Roughness'].default_value=.90
+    image_node=nodes.new('ShaderNodeTexImage')
+    image_node.name='Editable RGBA texture'
+    image_node.image=b.data.images.load(str(here/'textures'/filename),check_existing=True)
+    image_node.image.pack()
+    image_node.extension='CLIP'
+    uv=nodes.new('ShaderNodeTexCoord')
+    if control:
+        scale=nodes.new('ShaderNodeVectorMath');scale.operation='MULTIPLY'
+        scale.inputs[1].default_value=(1/tile_count,1,1)
+        links.new(uv.outputs['UV'],scale.inputs[0])
+        add=nodes.new('ShaderNodeVectorMath');add.operation='ADD'
+        offset=nodes.new('ShaderNodeCombineXYZ')
+        driver=offset.inputs['X'].driver_add('default_value').driver
+        driver.type='SCRIPTED'
+        variable=driver.variables.new();variable.name='state'
+        variable.targets[0].id=rig;variable.targets[0].data_path='["'+control+'"]'
+        driver.expression='min(max(floor(state),0),3)/4'
+        links.new(offset.outputs[0],add.inputs[1]);links.new(scale.outputs[0],add.inputs[0])
+        links.new(add.outputs[0],image_node.inputs['Vector'])
+    else:
+        links.new(uv.outputs['UV'],image_node.inputs['Vector'])
+    if tint_color:
+        rgb=nodes.new('ShaderNodeMixRGB');rgb.blend_type='MULTIPLY'
+        rgb.inputs[0].default_value=1
+        rgb.inputs[2].default_value=material(tint_color).diffuse_color
+        links.new(image_node.outputs['Color'],rgb.inputs[1]);links.new(rgb.outputs[0],shader.inputs['Base Color'])
+    else:
+        links.new(image_node.outputs['Color'],shader.inputs['Base Color'])
+    links.new(image_node.outputs['Alpha'],shader.inputs['Alpha'])
+    return mat
+def apply_material(o,mat):
+    if not o.data.materials:o.data.materials.append(material('838383'))
+    o.material_slots[0].link='OBJECT'
+    o.material_slots[0].material=mat
 
 def hair(row):
-    style=row['style']
-    c=row['hair']
-    rng=random.Random(style)
-    def lock(x,y,z,w,d,h,angle=0):
-        oval('Lock',(x,y,z),(w,d,h),c,'Head',(0,angle,0),False)
-    loft('Hair cap',[(1.535,0,.067,.075,.04),(1.59,0,.05,.132,.078),
-         (1.665,0,.008,.144,.127),(1.708,0,-.014,.143,.155),
-         (1.775,0,-.014,.121,.14),(1.818,0,-.012,.067,.09),
-         (1.824,0,-.01,.016,.02)],c,common=False)
+    style=row['style'];rng=random.Random(style)
+    scalp=texture_material(row['name']+' scalp','hair_scalp.png',tint_color=row['hair'])
+    strands=texture_material(row['name']+' hair cards','hair_cards.png',tint_color=row['hair'])
+    V=[];F=[];UV=[]
+    rings=10; segments=48
+    for j in range(rings):
+        t=j/(rings-1)
+        for i in range(segments+1):
+            a=2*pi*i/segments
+            front={'crop':1.46,'tousled':1.48,'curls':1.32,'sweep':1.42,'short':1.30}[style]
+            edge=1.90+(front-1.90)*cos(a)
+            edge=min(edge,2.28)
+            if style=='curls':edge+=.26*(1-cos(a))/2
+            angle=.02+t*edge
+            V.append((.204*sin(angle)*sin(a),.005-.224*sin(angle)*cos(a),1.595+.239*cos(angle)))
+            UV.append((i/segments,1-t))
+            if j and i:
+                k=(j-1)*(segments+1)+i-1
+                F.append((k,k+1,k+segments+2,k+segments+1))
+    cap=piece('Hair scalp sheet',V,F,'FFFFFF','Head',1,False,True)
+    set_uv(cap,UV);apply_material(cap,scalp)
+    def ribbon(name,points,widths):
+        V=[];UV=[];F=[]
+        for i,(x,y,z) in enumerate(points):
+            t=i/(len(points)-1)
+            for j in range(5):
+                u=j/4
+                V.append((x+(u-.5)*widths[i],y+.014*(2*u-1)**2,z))
+                UV.append((u,1-t))
+                if i and j:
+                    k=(i-1)*5+j-1
+                    F.append((k,k+1,k+6,k+5))
+        o=piece(name,V,F,'FFFFFF','Head',1,False,True)
+        set_uv(o,UV);apply_material(o,strands)
+        o.data['Construction']='Single-sided alpha hair card'
+    # Crown and fringe cards keep the original five silhouettes.
+    if style in ('crop','tousled','sweep','short','curls'):
+        count=10 if style in ('tousled','curls') else 8
+        for i in range(count):
+            x=(i-(count-1)/2)*.035
+            shift={'crop':.035,'tousled':rng.uniform(-.054,.054),'sweep':.085,
+                   'short':.007,'curls':.026 if x>0 else -.026}[style]
+            edge=1.66+(.045 if style=='short' else 0)+.14*abs(x)
+            if style=='sweep':edge+=.12*(x+.1)
+            if style=='crop':edge+=.06*x
+            if style=='tousled':edge+=rng.uniform(-.018,.035)
+            ribbon('Fringe card %02d'%i,[(x*.58,-.095,1.817),(x*.88,-.179,1.793),
+                (x+shift*.35,-.231+.35*x*x,1.730),(x+shift,-.220+.40*x*x,edge)],
+                [.057,.082,.072,.018])
+    if style=='tousled':
+        # Swept spikes are rooted on the cap and continue into the fringe.
+        for i in range(5):
+            x=(i-2)*.055
+            ribbon('Swept tuft %02d'%i,[(x*.7,-.06,1.826),(x,-.13,1.826),
+                    (x+rng.uniform(-.025,.025),-.19,1.79),
+                    (x+rng.uniform(-.032,.032),-.22,1.69+rng.uniform(-.025,.02))],
+                    [.080,.083,.061,.016])
     if style=='curls':
-        for j in range(13):
-            t=pi*j/12
-            for k in range(4):
-                lock(.165*cos(t)+rng.uniform(-.018,.018),.145*sin(t)-.033,1.39+.103*k+rng.uniform(-.03,.03),.061,.075,.104,rng.uniform(-.48,.48))
         for s in (-1,1):
-            for j in range(4):
-                lock(s*(.035+.036*j),-.108+.009*j,1.768-j*.024,.046,.065,.098,-s*.65)
-    if style in ('tousled','crop'):
-        for i in range(9):
-            x=(i-4)*.029
-            a=rng.uniform(-.7,.7) if style=='tousled' else .67
-            lock(x,-.134+4*x*x,1.731+rng.uniform(-.014,.024),.029,.044,.078 if style=='tousled' else .062,a)
-        if style=='tousled':
-            for i in range(10):
-                lock(rng.uniform(-.109,.109),rng.uniform(-.06,.06),1.789,.025,.049,.084,rng.uniform(-1.2,1.2))
-    if style=='sweep':
-        for j in range(6):
-            lock(-.05+j*.016,-.105+.014*j,1.744+.008*j,.123,.055,.047,-.32)
-    if style=='short':
-        lock(0,-.116,1.728,.124,.048,.044)
+            for i in range(9):
+                a=(i/8)*pi*.85
+                y=.005+.138*cos(a)
+                x=s*(.153+.038*sin(a))
+                ribbon('Long card %s %02d'%(s,i),[(s*.095,y*.62,1.785),(x,y,1.661),
+                    (x+s*.068,y-.012,1.550),(x+s*.025,y-.025,1.465),
+                    (x+s*.075,y-.030,1.375),(x+s*.032,y-.040,1.285),
+                    (x+s*.075,y-.040,1.235+rng.uniform(-.024,.035))],
+                    [.075,.097,.111,.103,.112,.088,.023])
+        for s in (-1,1):
+            for i in range(3):
+                x=s*(.125+.037*i)
+                ribbon('Face-framing card %s %02d'%(s,i),[(s*.06,-.13,1.80),
+                    (x,-.17,1.70),(x+s*.048,-.145,1.58),(x+s*.015,-.122,1.49),
+                    (x+s*.060,-.107,1.40),(x+s*.021,-.098,1.31),
+                    (x+s*.049,-.09,1.235)], [.075,.100,.103,.092,.097,.08,.018])
     if row.get('glasses'):
         for s in (-1,1):
             V=[];F=[]
@@ -289,13 +497,21 @@ for index,row in enumerate(cast):
         rig.show_in_front=True
     rig.name=name+' | Pose'
     rig['Army']=row['army']
+    for control,description in [
+        ('Eye L','0 Open, 1 Blink, 2 Squint, 3 Glance'),
+        ('Eye R','0 Open, 1 Blink, 2 Squint, 3 Glance'),
+        ('Mouth','0 Smile, 1 Open, 2 Frown, 3 Surprise')]:
+        rig[control]=0
+        rig.id_properties_ui(control).update(min=0,max=3,description=description)
     scale=row['height']/1.8
     rig.scale=(scale*row['width'],scale,scale)
-    rig.location.x=(index-(len(cast)-1)/2)*.868
+    rig.location.x=(index-(len(cast)-1)/2)*.99
     b.context.view_layer.update()
     rig.pose.bones['Head'].scale=(row['face']/row['width']**.62,1.04,1.05)
     rig.pose.bones['Jaw'].scale.x=row.get('jaw',1)
     row['brows']=row.get('brows',row['hair'])
+    row['lips']=''.join(f'{round(int(row["skin"][i:i+2],16)*f):02X}' for i,f in zip((0,2,4),(.61,.46,.46)))
+    row['lip_highlight']=''.join(f'{round(int(row["skin"][i:i+2],16)*f):02X}' for i,f in zip((0,2,4),(.97,.76,.75)))
     for s,side in [(1,'.L'),(-1,'.R')]:
         rig.pose.bones['Smile'+side].location.y=row.get('smile',0)
         pb=rig.pose.bones['Brow'+side]
@@ -309,7 +525,15 @@ for index,row in enumerate(cast):
             o.modifiers['Student deformation'].object=rig
         else:o=template
         o.name=name+' | '+key
-        tint(o,teams[row['army']] if c=='team' else row.get(c,c))
+        if c in ('eye_l','eye_r'):
+            control='Eye L' if c=='eye_l' else 'Eye R'
+            apply_material(o,texture_material(name+' '+control,name.lower()+'_eyes.png',rig,control,tile_count=4))
+        elif c=='mouth':
+            apply_material(o,texture_material(name+' Mouth','mouth.png',rig,'Mouth',tile_count=4))
+        elif c=='nose':
+            apply_material(o,texture_material(name+' Nose detail','nose.png'))
+        else:
+            tint(o,teams[row['army']] if c=='team' else row.get(c,c))
     hair(row)
     team=row['army']
     if team in badges:
@@ -344,7 +568,7 @@ cam=obj('Lineup',b.data.cameras.new('Lineup'))
 cam.location=(0,-8,1.7)
 aim(cam,(0,0,.765))
 cam.data.type='ORTHO'
-cam.data.ortho_scale=max(4.52,len(cast)*.9)
+cam.data.ortho_scale=max(5.22,len(cast)*1.04)
 scene.camera=cam
 m=b.data.meshes.new('Backdrop')
 profile=[(-8,0),(1,0)]+[(1+sin(i*pi/24),1-cos(i*pi/24)) for i in range(1,13)]+[(2,8)]

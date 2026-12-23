@@ -379,6 +379,56 @@
       "source": "https://www.hp-lexicon.org/place/atlas-wizarding-world/atlas-of-hogwarts/hogwarts-castle-towers/",
       "license": "Copyright, rights reserved. Local visual reference only; direct production reuse requires permission.",
       "notes": "Harper Robinson, via The Harry Potter Lexicon. Original downloaded image: 792 × 612 pixels. Working lowercase filename. Local visual reference only."
+    },
+    {
+      "name": "Mint Male Base Mesh T Pose",
+      "url": "https://cdn.mint.gg/owned-artifacts/5f9832ce7e5c559a3b57b43c7fb596c8b6cf984ebb3ba78096cafb5ae0555b00",
+      "path": "external/characters/base-models/man.glb",
+      "sha256": "abe34a6078561a996788483fde9f3129e3cc6821ec72a44ad99fd40069a9c1b0",
+      "size_bytes": 1463672,
+      "source": "https://mint.gg/free-3d-models/male-base-mesh-t-pose",
+      "license": "CC0-1.0",
+      "notes": "AI-generated static reference mannequin, 18,626 triangles, imported in Blender 5.3. Clothing is part of the mesh; distinct topology and no rig."
+    },
+    {
+      "name": "Mint Female Base Mesh T Pose",
+      "url": "https://cdn.mint.gg/owned-artifacts/a4d9c6560144ab209463b1cb24779fb961a901bb3576ad9961ccc33198f46742",
+      "path": "external/characters/base-models/woman.glb",
+      "sha256": "45fb91aa09ed8f107b81581c1859dd1ef0857e6db68a6226250a8cb15833c9aa",
+      "size_bytes": 1186768,
+      "source": "https://mint.gg/free-3d-models/female-base-mesh-t-pose",
+      "license": "CC0-1.0",
+      "notes": "AI-generated static reference mannequin, 19,558 triangles, imported in Blender 5.3. Clothing is part of the mesh; distinct topology and no rig."
+    },
+    {
+      "name": "Mint Boy Base Body Mesh",
+      "url": "https://cdn.mint.gg/owned-artifacts/7e94887841806f4d8df650e8c3aafc055618eb97693298f795d0cf6b912f0203",
+      "path": "external/characters/base-models/boy.glb",
+      "sha256": "5dd625cd047683f320c9d9c08bc81834f78858a4a1e4e6eeeccec874fc1061bf",
+      "size_bytes": 1427524,
+      "source": "https://mint.gg/free-3d-models/boy-base-body-mesh",
+      "license": "CC0-1.0",
+      "notes": "AI-generated static reference mannequin, 18,726 triangles, imported in Blender 5.3. Clothing is part of the mesh; distinct topology and no rig."
+    },
+    {
+      "name": "Mint Girl Base Body Mesh",
+      "url": "https://cdn.mint.gg/owned-artifacts/c81e58ad6963bc1d3a6beca9ed69c31cd2bf26eba20e54d1be31d99564161fd6",
+      "path": "external/characters/base-models/girl.glb",
+      "sha256": "7453aa44b5b26bab7da0187d7ff0ec9fbe82f55d53b6b5189a822f4c83b76774",
+      "size_bytes": 1442672,
+      "source": "https://mint.gg/free-3d-models/girl-base-body-mesh",
+      "license": "CC0-1.0",
+      "notes": "AI-generated static reference mannequin, 19,852 triangles, imported in Blender 5.3. Clothing is part of the mesh; distinct topology and no rig."
+    },
+    {
+      "name": "MPFB for Blender v2.0.18",
+      "url": "https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip?repository=%2Fapi%2Fv1%2Fextensions%2F&blender_version_min=4.2.0",
+      "path": "external/characters/base-models/mpfb-v2.0.18.zip",
+      "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad",
+      "size_bytes": 45956992,
+      "source": "https://extensions.blender.org/add-ons/mpfb/",
+      "license": "GPL-3.0-or-later (extension); CC0-1.0 (core graphical assets and targets)",
+      "notes": "Shared human base topology and parametric age, gender and body shape targets. Downloaded extension archive; installation is optional. License details: https://www.makehumancommunity.org/mpfb/faq/is_it_really_free.html"
     }
   ]
 }

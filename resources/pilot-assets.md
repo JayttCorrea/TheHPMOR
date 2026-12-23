@@ -1,6 +1,6 @@
 # Chapter 78 • Pilot asset plan | REV0
 
-**Goal** — Tell a 4–6 minute battle with one student rig, one woodland set and a small library of actions and props that can serve later episodes. This is a proposed build list. Counts are starting budgets pending the animatic. No production assets are approved by this document.
+**Goal** — Tell the whole battle, at the length it needs, with one student rig, one woodland set and a small library of actions and props that can serve later episodes. This is a proposed build list. Counts are starting budgets pending the animatic. No production assets are approved by this document.
 
 **Start here** — Read PLAN.md, resources/3d-models.md and assets/environments/grounds/README.md in the repository. The existing Grounds.blend is a layout reference. The eight downloads are verified starting files. They still need art direction, rigging or cleanup before use in shots.
 
@@ -31,7 +31,7 @@ Each bold name is a task someone can claim. The dependencies describe what must 
 | Package | Minimum reusable deliverable | Depends on | Ready when |
 | --- | --- | --- | --- |
 | **Stage** | One shot template in metres with wide, tracking and insert camera setups, overcast light, color settings, subtitle guides and preview render | Grounds layout | Two shots link the same set and cut together without a scale or exposure jump |
-| **Students** | One age-appropriate student base, shared skeleton and facial controls. Fit five lead looks for Harry, Hermione, Draco, Neville and Goyle. Start with six mix-and-match background looks. Reserve two for Dean and Padma if featured. | Agreed proportions and style | A short and a broad student play the same cast and riding actions with hands aligned. Faces read curiosity, strain, surprise and relief without speech |
+| **Students** | One age-appropriate student base for both boys and girls, using the selected smaller-headed girl.glb as the shape reference, shared skeleton and facial controls. Fit five lead looks for Harry, Hermione, Draco, Neville and Goyle. Start with six mix-and-match background looks. Reserve two for Dean and Padma if featured. | Agreed proportions and style | A short and a broad student play the same cast and riding actions with hands aligned. Faces read curiosity, strain, surprise and relief without speech |
 | **Uniform** | One camouflage outfit with separable shirt, trousers, boots, pocket and glove. Three emblem and trim presets for Chaos, Dragon and Sunshine. One detachable shield glove for Dragon. | Students | Swap allegiance without editing the body. Recognize all three in a small grayscale frame. Check knees and elbows in crouch and flight |
 | **Wand** | One adjustable wand with grip, tip and release controls. Vary length, handle and finish | Student hand controls | Change hands, aim the effect and drop the wand without a position jump |
 | **Woods** | One linked woodland kit. Start with three tree forms including oak, two shrub clusters, one fallen trunk, two rock shapes, a path, leaf litter and ground materials. Add one wind control and a fixed scatter seed | Stage | Dress A, B and C from the same pieces. Preserve cover between reverse angles and keep the flight corridor clear |
@@ -50,7 +50,7 @@ Run `python download_assets.py --check` at the repository root to inspect depend
 
 | Existing input | First use | Avoid duplicating |
 | --- | --- | --- |
-| Blender Studio Human Base Meshes and MakeHuman neutral OBJ | Start with Blender Studio. Use MakeHuman only if its topology better supports the required proportions | Maintain a single selected rig and control vocabulary |
+| Selected child source (girl.glb), MPFB, Blender Studio Human Base Meshes and MakeHuman neutral OBJ | Use the smaller-headed Mint mesh as the common child shape reference. Evaluate MPFB or retopology to obtain clean deformable geometry. The existing student lineup is the design reference. | Maintain one child topology, shared rig and control vocabulary for both boys and girls |
 | Witch broom and KayKit wooden wand | Correct scale, separate grips and add attachment points | Keep one source for all riders and casters |
 | Cauldron and acorns with oak leaves | Adjust the oversized acorn to hand scale. Give the vessel a plain grey exterior and removable contents | Reuse in future Potions lessons and woodland scenes |
 | Temperate forest starter and granite boulder | Extract useful pieces, simplify distant forms and reserve close-up work for contact surfaces | Keep the generated canopy for distant views. Exclude its stand-ins inside dressed areas |
@@ -63,3 +63,7 @@ Run `python download_assets.py --check` at the repository root to inspect depend
 - **Shot** — Link a pinned library version and use overrides for performance. Keep camera paths, crowd spacing, timing and unique interactions local. Share the wand release control. Keep Hermione’s exact kick choreography in the duel shot.
 - **Delivery** — Include a preview, dependencies, author, license, source links, scale, controls and a short edit-and-render example. Preserve the source beside any generated result. Keep caches local. Test one change in two shots before publishing an update. Record the shots affected by changes to controls.
 - **First volunteer tasks** — Illustrators can draft three monochrome emblems. Environment artists can prepare the oak and litter from one leaf asset. Prop artists can fit the two eyewear frames to a shared head. Animators can block the glove deflection and release on stand-ins. Translators can start the army and spell glossary before dialogue timing is locked.
+
+## Textured student production approach
+
+Use single-layer fitted garment surfaces, with open hems and no thickness modifiers. Use UV-mapped facial sheets with independent keyframeable eye and mouth atlases. Hair uses reusable strand-alpha textures on thin curved cards. Preserve mesh, rig and animation controls across characters. See [the student asset guide](../assets/characters/students/README.md) for editing instructions and reference models.

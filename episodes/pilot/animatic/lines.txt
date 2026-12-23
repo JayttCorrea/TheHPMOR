@@ -1,0 +1,135 @@
+# Subtitles of the timed video. Change the words or times here, then run: python join.py
+# picture | starts (seconds after that picture begins) | stays (seconds) | text      A / makes a second line.
+# The last number in a "length" row is how long the picture stays on screen, in seconds.
+
+01 length 13
+01 | 0.5 | 3.5 | Hogwarts, first year. / Three student armies. One battle.
+01 | 4.4 | 3.4 | SUNSHINE / The best soldiers, and no plan.
+01 | 8.2 | 4.3 | Hermione: We are stronger than they are. / So why am I worried?
+01b length 8
+01b | 0.5 | 3.4 | Hermione: Is Draco plotting / against me? With Snape?
+01b | 4.4 | 3.0 | Susan: He is a Malfoy. Yes.
+02 length 10
+02 | 0.4 | 4.0 | DRAGON / Draco locks a magic glove onto every left hand.
+02 | 5.4 | 3.8 | Draco: Next. / It wears him out.
+02b length 6
+02b | 0.6 | 4.6 | Each glove is sealed with a padlock.
+02c length 7
+02c | 0.5 | 3.0 | Draco: Dylan, Goyle. Go!
+02c | 3.9 | 2.7 | Two brooms fly to attack Chaos.
+03 length 12
+03 | 0.5 | 3.4 | CHAOS / Too few soldiers, and strangely calm.
+03 | 4.4 | 4.0 | They are collecting acorns.
+03b length 9
+03b | 0.5 | 3.6 | Harry and Zabini are making something. / Slowly. Secretly.
+03b | 6.0 | 2.6 | Zabini: Will this work? / Harry: It should.
+03c length 5
+03c | 0.6 | 3.2 | Tess: Enemy!
+03d length 8
+03d | 0.5 | 3.0 | Everyone shoots at Dylan.
+03d | 4.0 | 3.4 | But that was the trick. / Goyle comes from behind.
+04 length 11
+04 | 0.6 | 3.2 | He wants Harry and Zabini.
+04 | 4.2 | 2.0 | Tracey: Shield!
+04 | 7.2 | 3.2 | Harry: They must not break this.
+04b length 9
+04b | 0.8 | 3.4 | Neville: Come back and fight!
+04b | 5.0 | 3.4 | Goyle gets away. / He has seen enough.
+04c length 7
+04c | 0.6 | 2.8 | Nott: Good work, Neville.
+04c | 3.8 | 2.8 | His hands are still shaking.
+05 length 8
+05 | 0.5 | 3.6 | Goyle: They are making something. / Big, grey and round.
+05 | 4.6 | 3.0 | Draco: What else?
+05b length 10
+05b | 0.8 | 3.4 | Goyle: It looked like a cauldron.
+05b | 5.0 | 4.4 | And there was one more strange thing.
+05c length 7
+05c | 0.6 | 4.0 | Goyle: Some of them / wore green goggles.
+05d length 8
+05d | 0.5 | 3.4 | Padma: What are they planning?
+05d | 4.4 | 3.4 | Draco: I don't know. / So we copy the goggles.
+06 length 9
+06 | 0.6 | 3.2 | Acorns, water, and one clever idea.
+06 | 4.4 | 4.0 | Harry: An acorn is made with sunlight. / I want that light back.
+06b length 8
+06b | 1.0 | 5.6 | Each army splits in two. / Everyone moves at once.
+07 length 8
+07 | 0.5 | 3.4 | Tracey: Not one step further.
+07 | 4.6 | 2.8 | The charge stops at her wall.
+07b length 6
+07b | 0.6 | 3.4 | Susan is stronger. / The wall breaks.
+07c length 6
+07c | 0.6 | 2.8 | Tracey: Then burn!
+07d length 6
+07d | 0.6 | 3.4 | Neville comes from above!
+08 length 8
+08 | 0.6 | 3.4 | Dragon tries to creep closer.
+08 | 5.2 | 2.5 | Hermione has seen Draco.
+08b length 8
+08b | 0.6 | 3.2 | General against general.
+08b | 4.4 | 3.2 | Draco: Why is she so angry?
+09 length 10
+09 | 1.8 | 3.0 | Neville's broom is hit!
+09 | 5.6 | 3.8 | His friends drop everything / to slow his fall.
+09b length 10
+09b | 1.0 | 3.4 | One knee. Everyone stops.
+09b | 5.8 | 3.4 | Neville: Who is next?
+10 length 6
+10 | 0.6 | 3.6 | Daphne and Hannah: two against one.
+10b length 11
+10b | 0.8 | 3.6 | Blade against blade.
+10b | 6.6 | 3.6 | Neville is not afraid any more.
+10c length 7
+10c | 0.6 | 2.8 | He is stronger than Daphne.
+10c | 3.9 | 2.8 | But Hannah does not give up.
+10d length 6
+10d | 1.0 | 3.4 | One kick, much too hard.
+10e length 12
+10e | 0.6 | 4.0 | Neville: Hannah! / I hurt you. I'm so sorry!
+10e | 6.4 | 4.0 | He is too kind for this.
+11 length 12
+11 | 0.6 | 5.0 | Harry: Stop! Hannah is hurt. / Let me take her to safety.
+11 | 7.0 | 4.0 | Hannah: No. I'm staying.
+11b length 13
+11b | 0.5 | 2.4 | Harry: Glasses on!
+11b | 3.4 | 3.0 | All the sunlight of the acorns, at once.
+11b | 8.0 | 4.2 | Only green glasses keep it out.
+12 length 11
+12 | 0.5 | 3.4 | Zabini: Now you, Dragon!
+12 | 6.6 | 3.8 | But Dragon has green goggles too.
+12b length 8
+12b | 0.5 | 2.8 | Zabini: That's cheating!
+12b | 3.9 | 3.4 | Dean: Get their glasses!
+13 length 9
+13 | 0.5 | 3.8 | Hermione: I know your plan, / yours and Snape's!
+13 | 5.0 | 3.2 | Draco: What plan?
+13b length 7
+13b | 0.5 | 3.4 | Draco: You too? I helped you!
+13b | 4.4 | 2.2 | She is faster.
+13c length 11
+13c | 0.5 | 4.2 | Draco is exhausted. / Only his glove stops her spells.
+13c | 5.4 | 2.2 | Hermione: Alohomora!
+13c | 8.2 | 2.4 | The padlock opens.
+13d length 8
+13d | 0.6 | 2.6 | No glove. No wand.
+13d | 4.6 | 2.8 | Hermione wins the duel.
+14 length 7
+14 | 0.8 | 3.4 | Padma: For Draco!
+14b length 8
+14b | 0.5 | 3.2 | Dean has beaten Zabini.
+14b | 4.2 | 3.4 | Now Dragon has glasses for everyone.
+14c length 9
+14c | 0.6 | 3.2 | Harry's light, one last time.
+14c | 4.4 | 3.8 | Sunshine cannot see. Dragon can.
+14d length 8
+14d | 0.6 | 3.4 | Padma: Dragons, with me!
+14d | 4.4 | 3.4 | Dragon runs through the light / and wins the battle.
+15 length 16
+15 | 1.0 | 4.0 | Padma: We won, Draco! We won!
+15 | 6.0 | 3.6 | He sees only the open padlock.
+15 | 10.6 | 4.6 | The goggles won the battle. / The gloves cost him the duel.
+15b length 9
+15b | 1.0 | 3.2 | His army won.
+15b | 5.0 | 3.2 | Draco: I lost.
+16 length 8

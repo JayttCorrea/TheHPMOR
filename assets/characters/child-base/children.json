@@ -1,0 +1,355 @@
+{
+  "Harry": {
+    "about": "Harry Potter-Evans-Verres. Hair, eye colour and scar so far; see character-descriptions/Harry.md",
+    "army": "Chaos",
+    "wand": "Harry wand",
+    "hair": "Harry",
+    "scar": true,
+    "colours": {
+      "Hair": "2A2B36/14141B/474B62",
+      "Iris": "3FA65A",
+      "Eyebrows": "1C1A20"
+    }
+  },
+  "Hermione": {
+    "about": "Hermione Granger. Hair and eye colour only so far; see character-descriptions/Hermione.md",
+    "army": "Sunshine",
+    "wand": "Hermione wand",
+    "hair": "Hermione",
+    "colours": {
+      "Hair": "8A4B2A/5F301D/B06A3C",
+      "Iris": "7A4526",
+      "Eyebrows": "5A2F1C"
+    }
+  },
+  "Neville": {
+    "about": "Neville Longbottom, Chaos Legion. Hair and eye colour only so far; see character-descriptions",
+    "army": "Chaos",
+    "wand": "Neville wand",
+    "hair": "Neville",
+    "colours": {
+      "Hair": "C39A5C",
+      "Iris": "7A5A38",
+      "Eyebrows": "8A6A3E"
+    }
+  },
+  "Nott": {
+    "about": "Theodore Nott, Chaos Legion. Hair and eye colour only so far; see character-descriptions",
+    "army": "Chaos",
+    "hair": "Nott",
+    "colours": {
+      "Hair": "4B3B33",
+      "Iris": "6F7F86",
+      "Eyebrows": "3A2D27"
+    }
+  },
+  "Zabini": {
+    "about": "Blaise Zabini, Chaos Legion. Hair and eye colour only so far; see character-descriptions",
+    "army": "Chaos",
+    "hair": "Zabini",
+    "colours": {
+      "Hair": "262022",
+      "Iris": "5A3622",
+      "Eyebrows": "1E191B",
+      "Skin": "8A5A3C"
+    }
+  },
+  "Tracey": {
+    "about": "Tracey Davis, Chaos Legion. Hair and eye colour only so far; see character-descriptions",
+    "army": "Chaos",
+    "hair": "Tracey",
+    "colours": {
+      "Hair": "28232E",
+      "Iris": "5F7F9A",
+      "Eyebrows": "221E27"
+    }
+  },
+  "Tess": {
+    "about": "Tess Walsh, Chaos Legion. Hair and eye colour only so far; see character-descriptions",
+    "army": "Chaos",
+    "hair": "Tess",
+    "colours": {
+      "Hair": "8A5B3A",
+      "Iris": "4E7F62",
+      "Eyebrows": "65422B"
+    }
+  },
+  "Shannon": {
+    "about": "Shannon Friedman, Chaos Legion. Hair and eye colour only so far; see character-descriptions",
+    "army": "Chaos",
+    "hair": "Shannon",
+    "colours": {
+      "Hair": "7B3F2E",
+      "Iris": "6B4A2E",
+      "Eyebrows": "5C2F23"
+    }
+  },
+  "Gingersnap": {
+    "about": "Chaos soldier code-named Gingersnap, Chaos Legion. Hair and eye colour only so far; see character-descriptions",
+    "army": "Chaos",
+    "hair": "Gingersnap",
+    "colours": {
+      "Hair": "E08A3C",
+      "Iris": "5C8A4E",
+      "Eyebrows": "A8602A"
+    }
+  },
+  "Ellie": {
+    "about": "Ellie Knight, Chaos Legion. Hair and eye colour only so far; see character-descriptions",
+    "army": "Chaos",
+    "hair": "Ellie",
+    "colours": {
+      "Hair": "B98A55",
+      "Iris": "4F86B8",
+      "Eyebrows": "86603A"
+    }
+  },
+  "Nita": {
+    "about": "Nita Berdine, Chaos Legion. Hair and eye colour only so far; see character-descriptions",
+    "army": "Chaos",
+    "hair": "Nita",
+    "colours": {
+      "Hair": "3A2A26",
+      "Iris": "5A3622",
+      "Eyebrows": "2C201D",
+      "Skin": "C58F68"
+    }
+  },
+  "Adam": {
+    "about": "Adam Beringer, Chaos Legion. Hair and eye colour only so far; see character-descriptions",
+    "army": "Chaos",
+    "hair": "Adam",
+    "colours": {
+      "Hair": "6B4A33",
+      "Iris": "5C7A8C",
+      "Eyebrows": "4D3525"
+    }
+  },
+  "Draco": {
+    "about": "Draco Malfoy, Dragon Army. Hair and eye colour only so far; see character-descriptions",
+    "army": "Dragon",
+    "wand": "Draco wand",
+    "hair": "Draco",
+    "colours": {
+      "Hair": "EFE4C2/C9B88C/FFFBEB",
+      "Iris": "93A0AE",
+      "Eyebrows": "C2AC7C"
+    }
+  },
+  "Padma": {
+    "about": "Padma Patil, Dragon Army. Hair and eye colour only so far; see character-descriptions",
+    "army": "Dragon",
+    "hair": "Padma",
+    "colours": {
+      "Hair": "29232B",
+      "Iris": "4A2C1C",
+      "Eyebrows": "221C22",
+      "Skin": "B9835C"
+    }
+  },
+  "Crabbe": {
+    "about": "Vincent Crabbe, Dragon Army. Hair and eye colour only so far; see character-descriptions",
+    "army": "Dragon",
+    "hair": "Crabbe",
+    "colours": {
+      "Hair": "5A4030",
+      "Iris": "5A3E2A",
+      "Eyebrows": "42301F"
+    }
+  },
+  "Goyle": {
+    "about": "Gregory Goyle, Dragon Army. Hair and eye colour only so far; see character-descriptions",
+    "army": "Dragon",
+    "hair": "Goyle",
+    "colours": {
+      "Hair": "3A2E2A",
+      "Iris": "6A5240",
+      "Eyebrows": "2C2320"
+    }
+  },
+  "Dean": {
+    "about": "Dean Thomas, Dragon Army. Hair and eye colour only so far; see character-descriptions",
+    "army": "Dragon",
+    "hair": "Dean",
+    "colours": {
+      "Hair": "2B2324",
+      "Iris": "5A3420",
+      "Eyebrows": "1E1819",
+      "Skin": "7A4E35"
+    }
+  },
+  "Dylan": {
+    "about": "Dylan Vaughan, Dragon Army. Hair and eye colour only so far; see character-descriptions",
+    "army": "Dragon",
+    "hair": "Dylan",
+    "colours": {
+      "Hair": "8C6A48",
+      "Iris": "6B8A5A",
+      "Eyebrows": "69502F"
+    }
+  },
+  "Raymond": {
+    "about": "Raymond Arnold, Dragon Army. Hair and eye colour only so far; see character-descriptions",
+    "army": "Dragon",
+    "hair": "Raymond",
+    "colours": {
+      "Hair": "4A2F24",
+      "Iris": "5A3E2A",
+      "Eyebrows": "38231B"
+    }
+  },
+  "Susan": {
+    "about": "Susan Bones, Sunshine Regiment. Hair and eye colour only so far; see character-descriptions",
+    "army": "Sunshine",
+    "hair": "Susan",
+    "colours": {
+      "Hair": "A8794C",
+      "Iris": "6B4A2E",
+      "Eyebrows": "7E5836"
+    }
+  },
+  "Hannah": {
+    "about": "Hannah Abbott, Sunshine Regiment. Hair and eye colour only so far; see character-descriptions",
+    "army": "Sunshine",
+    "hair": "Hannah",
+    "colours": {
+      "Hair": "F0CB74/C99A48/FFE9AE",
+      "Iris": "5A8FC0",
+      "Eyebrows": "B98D45"
+    }
+  },
+  "Parvati": {
+    "about": "Parvati Patil, Sunshine Regiment. Hair and eye colour only so far; see character-descriptions",
+    "army": "Sunshine",
+    "hair": "Parvati",
+    "colours": {
+      "Hair": "29232B",
+      "Iris": "4A2C1C",
+      "Eyebrows": "221C22",
+      "Skin": "B9835C"
+    }
+  },
+  "Daphne": {
+    "about": "Daphne Greengrass, Sunshine Regiment. Hair and eye colour only so far; see character-descriptions",
+    "army": "Sunshine",
+    "hair": "Daphne",
+    "colours": {
+      "Hair": "D9B36C/AD8443/F5DDA4",
+      "Iris": "83A08C",
+      "Eyebrows": "A17F48"
+    }
+  },
+  "Lavender": {
+    "about": "Lavender Brown, Sunshine Regiment. Hair and eye colour only so far; see character-descriptions",
+    "army": "Sunshine",
+    "hair": "Lavender",
+    "colours": {
+      "Hair": "A67C55/785538/C9A078",
+      "Iris": "5F7FA8",
+      "Eyebrows": "76553A"
+    }
+  },
+  "Anthony": {
+    "about": "Anthony Goldstein, Sunshine Regiment. Hair and eye colour only so far; see character-descriptions",
+    "army": "Sunshine",
+    "hair": "Anthony",
+    "colours": {
+      "Hair": "6A4A34",
+      "Iris": "6E7A48",
+      "Eyebrows": "4C3424"
+    }
+  },
+  "Ernie": {
+    "about": "Ernie Macmillan, Sunshine Regiment. Hair and eye colour only so far; see character-descriptions",
+    "army": "Sunshine",
+    "hair": "Ernie",
+    "colours": {
+      "Hair": "E2BC68/B58C40/F8DE9C",
+      "Iris": "4F86B8",
+      "Eyebrows": "AB8440"
+    }
+  },
+  "Seamus": {
+    "about": "Seamus Finnigan, Sunshine Regiment. Hair and eye colour only so far; see character-descriptions",
+    "army": "Sunshine",
+    "hair": "Seamus",
+    "colours": {
+      "Hair": "CDA268/A07A46/E8C893",
+      "Iris": "4F8CC4",
+      "Eyebrows": "97723F"
+    }
+  },
+  "Ron": {
+    "about": "Ron Weasley, Sunshine Regiment. Hair and eye colour only so far; see character-descriptions",
+    "army": "Sunshine",
+    "wand": "Ron wand",
+    "hair": "Ron",
+    "colours": {
+      "Hair": "E0652C/A8441C/F59A58",
+      "Iris": "4A8BC9",
+      "Eyebrows": "B04E22"
+    }
+  },
+  "Sample A": {
+    "about": "Average build, the base as it is"
+  },
+  "Sample B": {
+    "sliders": {
+      "Body: Height": 1.52,
+      "Body: Build": -0.9,
+      "Look: Face": -0.8,
+      "Look: Chin": 0.5,
+      "Look: Nose": 0.3
+    },
+    "colours": {
+      "Skin": "FBDCC4",
+      "Iris": "7C8FA3",
+      "Eyebrows": "C9A86A"
+    }
+  },
+  "Sample C": {
+    "sliders": {
+      "Body: Height": 1.5,
+      "Body: Build": 1,
+      "Look: Face": 1,
+      "Look: Brows": 0.8,
+      "Look: Eye size": -0.5
+    },
+    "colours": {
+      "Skin": "EFB98F",
+      "Iris": "5B4A2E",
+      "Eyebrows": "3A2415"
+    }
+  },
+  "Sample D": {
+    "army": "Dragon",
+    "sliders": {
+      "Body: Height": 1.36,
+      "Body: Head size": 1.08,
+      "Look: Eye size": 0.7,
+      "Look: Nose": -0.7,
+      "Look: Chin": -0.4
+    },
+    "colours": {
+      "Skin": "8A5A3C",
+      "Iris": "3B2416",
+      "Eyebrows": "1C120D"
+    }
+  },
+  "Sample E": {
+    "sliders": {
+      "Body: Height": 1.42,
+      "Look: Ears": 0.9,
+      "Look: Chin": 0.4,
+      "Look: Brows": -0.6,
+      "Outfit: Uniform": 0
+    },
+    "colours": {
+      "Skin": "F3C3A0",
+      "Iris": "4E8A4A",
+      "Eyebrows": "8C3F1E",
+      "Shirt": "C98A2B",
+      "Shorts": "3F5B4A"
+    }
+  }
+}
